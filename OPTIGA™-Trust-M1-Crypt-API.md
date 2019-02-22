@@ -12,6 +12,7 @@
     * [optiga_crypt_ecdsa_sign](#optiga_crypt_ecdsa_sign)
     * [optiga_crypt_ecdsa_verify](#optiga_crypt_ecdsa_verify)
     * [optiga_crypt_ecdh](#optiga_crypt_ecdh)
+    * [optiga_crypt_tls_prf_sha256](#optiga_crypt_tls_prf_sha256)
     * [optiga_crypt_rsa_generate_keypair](#optiga_crypt_rsa_generate_keypair)
     * [optiga_crypt_rsa_sign](#optiga_crypt_rsa_sign)
     * [optiga_crypt_rsa_verify](#optiga_crypt_rsa_verify)
@@ -20,7 +21,6 @@
     * [optiga_crypt_rsa_decrypt_and_export](#optiga_crypt_rsa_decrypt_and_export)
     * [optiga_crypt_rsa_decrypt_and_store](#optiga_crypt_rsa_decrypt_and_store)
     * [optiga_crypt_rsa_generate_pre_master_secret](#optiga_crypt_rsa_generate_pre_master_secret)
-    * [optiga_crypt_tls_prf_sha256](#optiga_crypt_tls_prf_sha256)
     * [OPTIGA_CRYPT_SET_COMMS_PROTOCOL_VERSION](#OPTIGA_CRYPT_SET_COMMS_PROTOCOL_VERSION)
     * [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
     * [optiga_crypt_destroy](#optiga_crypt_destroy)
@@ -110,7 +110,7 @@
 * **Description:**   Updates hashing for the given data and hash context then export the updated hash context. Update the input hash context. Exports the hash context to caller.
 * **Pre Conditions:**  The application on OPTIGA must be opened using [`optiga_util_open_application`](#optiga_util_open_application) before using this API. `optiga_hash_context_t` from [`optiga_crypt_hash_start`](#optiga_crypt_hash_start) or [`optiga_crypt_hash_update`](#optiga_crypt_hash_update) must be available.
 * **Arguments:**
-    * `me`: Valid instance of `optiga_crypt_t` created using #optiga_crypt_create.
+    * `me`: Valid instance of `optiga_crypt_t` created using [optiga_crypt_create](#optiga_crypt_create).
 	* `hash_ctx`: Pointer to `optiga_hash_context_t` to store the hash context from OPTIGA. The input **hash_algo** in  **hash_ctx** must be from `optiga_hash_type`.
 * **Returns:** 
 	* `OPTIGA_CRYPT_SUCCESS` Successful invocation.
@@ -135,7 +135,7 @@
 * **Description:**    Updates hashing for the given data and hash context then export the updated hash context. Update the input hash context. Exports the hash context to caller.
 * **Pre Conditions:**  The application on OPTIGA must be opened using [`optiga_util_open_application`](#optiga_util_open_application) before using this API. `optiga_hash_context_t` from [`optiga_crypt_hash_start`](#optiga_crypt_hash_start) or [`optiga_crypt_hash_update`](#optiga_crypt_hash_update) must be available. 
 * **Arguments:**
-    * `me`: Valid instance of #optiga_crypt_t created using #optiga_crypt_create. 
+    * `me`: Valid instance of `optiga_crypt_t` created using [optiga_crypt_create](#optiga_crypt_create).
 	* `hash_ctx`:  Pointer to #optiga_hash_context_t that contains hash context and algorithm information.
 	* `source_of_data_to_hash`: Data from host / Data in optiga. Must be one of the below
         * `OPTIGA_CRYPT_HOST_DATA` or Non-Zero value ,if source of data is from Host.
@@ -163,7 +163,7 @@
 * **Description:**  Finalizes the hash context and returns hash as output. Finalize the hash from the input hash context. Exports the finalized hash.
   * **Pre Conditions:**  The application on OPTIGA must be opened using [`optiga_util_open_application`](#optiga_util_open_application) before using this API. `optiga_hash_context_t` from [`optiga_crypt_hash_start`](#optiga_crypt_hash_start) or [`optiga_crypt_hash_update`](#optiga_crypt_hash_update) must be available. 
 * **Arguments:**
-    * `me`: Valid instance of `optiga_crypt_t` created using #optiga_crypt_create.
+    * `me`: Valid instance of `optiga_crypt_t` created using [optiga_crypt_create](#optiga_crypt_create).
 	* `hash_ctx`:  Pointer to `optiga_hash_context_t` containing hash context from OPTIGA, must not be NULL.
 	* `hash_output`:   Pointer to the buffer which holds the finalized hash.
 * **Returns:** 
@@ -193,7 +193,7 @@
 * **Description:**     Generates an ECC key-pair based on the type of the key. Generate an ECC key pair using OPTIGA. If export is requested, Exports the private key else stores it in the input private key OID. Always exports the public key.
 * **Pre Conditions:**  The application on OPTIGA must be opened using [`optiga_util_open_application`](#optiga_util_open_application) before using this API.
 * **Arguments:**
-    * `me`: Valid instance of #optiga_crypt_t created using #optiga_crypt_create. 
+    * `me`: Valid instance of `optiga_crypt_t` created using [optiga_crypt_create](#optiga_crypt_create).
 	* `curve_id`:              ECC curve id.
 		* `OPTIGA_ECC_CURVE_NIST_P_256`
 		* `OPTIGA_ECC_CURVE_NIST_P_384`
@@ -217,3 +217,295 @@
 * **Note:**
     * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
     * Error codes from lower layers will be returned as it is.
+	
+# <a name="optiga_crypt_ecdsa_sign"></a>optiga_crypt_ecdsa_sign
+
+* **Prototype**
+```c
+    optiga_lib_status_t optiga_crypt_ecdsa_sign(optiga_crypt_t * me,
+                                                const uint8_t * digest,
+                                                uint8_t digest_length,
+                                                optiga_key_id_t private_key,
+                                                uint8_t * signature,
+                                                uint16_t * signature_length);
+```
+* **Description:**     Generates a signature for the given digest using private key stored in OPTIGA. Generates signature for the input digest. Exports the generated signature. The private key oid can be either from the session (volatile) or key store (non volatile). If the private key is not available in the respective OID, this would lead to an error.
+* **Pre Conditions:**  The application on OPTIGA must be opened using #optiga_util_open_application before using this API.
+* **Arguments:**
+    * `me`:                  Valid instance of `optiga_crypt_t` created using [optiga_crypt_create](#optiga_crypt_create).
+	* `digest`:              Digest on which signature is generated.
+	* `digest_length`:       Length of the input digest.
+	* `private_key`:         Private key OID to generate signature.
+	* `signature`:           Pointer to store generated signature, must not be NULL. The size of the buffer must be sufficient enough to accommodate the additional. DER encoding formatting for R and S components of signature.
+	* `signature_length`:    Length of signature. Initial value set as length of buffer, later updated as the actual length of generated signature.
+* **Returns:** 
+	* `OPTIGA_CRYPT_SUCCESS` Successful invocation.
+	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
+	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
+	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
+* **Example:** Refer to the [example_optiga_crypt_ecdsa_sign.c](examples/optiga/example_optiga_crypt_ecdsa_sign.c)
+* **Note:**
+    * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
+    * Error codes from lower layers will be returned as it is.
+    * Tries to access session OID without acquiring session in [`optiga_crypt_ecc_generate_keypair`](#optiga_crypt_ecc_generate_keypair) throws `OPTIGA_CMD_ERROR_INVALID_INPUT` error.
+    * The signature has the following form:
+        ```
+        0x000000: 02 20 38 0f 56 c8 90 53 18 9d 8f 58 b4 46 35 a0 . 8.V..S...X.F5.
+        0x000010: d7 07 63 ef 9f a2 30 64 93 e4 3d bf 7b db 57 a1 ..c...0d..=.{.W.
+        0x000020: b6 d7 02 20 4f 5e 3a db 6b 1a eb ac 66 9a 15 69 ... O^:.k...f..i
+        0x000030: 0d 7d 46 5b 44 72 40 06 a5 7b 06 84 0f d7 6e 0f .}F[Dr@..{....n.
+        0x000040: 4b 45 7f 50                                     KE.P 
+        ```
+
+        Which has two DER encoded integers:
+        **r:**
+        ```
+        0x000000: 02 20 38 0f 56 c8 90 53 18 9d 8f 58 b4 46 35 a0 . 8.V..S...X.F5.
+        0x000010: d7 07 63 ef 9f a2 30 64 93 e4 3d bf 7b db 57 a1 ..c...0d..=.{.W.
+        0x000020: b6 d7
+        ```
+        **s:**
+         ```
+        0x000020:       02 20 4f 5e 3a db 6b 1a eb ac 66 9a 15 69 ... O^:.k...f..i
+        0x000030: 0d 7d 46 5b 44 72 40 06 a5 7b 06 84 0f d7 6e 0f .}F[Dr@..{....n.
+        0x000040: 4b 45 7f 50   
+        ```
+        
+        Different crypto libraries work with signatures differently, in general it's required to append a couple of bytes to this signature: SEQUENCE tag which is 0x30 and a length of the sequence, which is in **this case** is 0x44
+
+# <a name="optiga_crypt_ecdsa_verify"></a>optiga_crypt_ecdsa_verify
+
+* **Prototype**
+```c
+    optiga_lib_status_t optiga_crypt_ecdsa_verify(optiga_crypt_t * me,
+                                                  const uint8_t * digest,
+                                                  uint8_t digest_length,
+                                                  const uint8_t * signature,
+                                                  uint16_t signature_length,
+                                                  uint8_t public_key_source_type,
+                                                  const void * public_key);
+```
+* **Description:**     Verifies the signature over a given digest provided with the input data. Verifies the signature over the given provided with the input data using public key. It invokes the callback handler of the instance, when it is asynchronously completed.
+* **Pre Conditions:**  The application on OPTIGA must be opened using [`optiga_util_open_application`](#optiga_util_open_application).
+* **Arguments:**
+    * `me`:                  Valid instance of `optiga_crypt_t` created using [optiga_crypt_create](#optiga_crypt_create).
+	* `digest`:              Pointer to a given digest buffer, must not be NULL.
+	* `digest_length`:       Length of digest.
+	* `signature`:           Pointer to a given signature buffer, must not be NULL.
+	* `signature_length`:    Length of signature
+	* `public_key_source_type`:    Public key from host / public key of certificate OID from OPTIGA. Value must be one of the below
+		* `OPTIGA_CRYPT_OID_DATA`: if the public key is to used from the certificate data object from OPTIGA.
+		* `OPTIGA_CRYPT_HOST_DATA`: if the public key is provided by host.
+	* `public_key`:    Public key from host / OID of certificate object. Value must be one of the below
+		* For certificate OID, pointer OID value must be passed.
+		* For Public key from host, pointer to `public_key_from_host_t` instance.
+* **Returns:** 
+	* `OPTIGA_CRYPT_SUCCESS` Successful invocation.
+	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
+	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
+	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
+* **Example:** Refer to the [example_optiga_crypt_ecdsa_verify.c](examples/optiga/example_optiga_crypt_ecdsa_verify.c)
+* **Note:**
+    * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
+    * Error codes from lower layers will be returned as it is.
+
+# <a name="optiga_crypt_ecdh"></a>optiga_crypt_ecdh
+
+* **Prototype**
+```c
+    optiga_lib_status_t optiga_crypt_ecdh(optiga_crypt_t * me,
+                                          optiga_key_id_t private_key,
+                                          public_key_from_host_t * public_key,
+                                          bool_t export_to_host,
+                                          uint8_t * shared_secret);
+```
+* **Description:**     Calculates the shared secret using ECDH algorithm. Calculates the shared secret based on input private key object ID and public key. Based on user request (export_to_host), the shared secret can either be exported to the host or be stored in the acquired session object ID.
+* **Pre Conditions:**  
+    * The application on OPTIGA must be opened using [`optiga_util_open_application`](#optiga_util_open_application).
+    * There must be a private key available in the "session context / data object OID" provided as input parameter.
+* **Arguments:**
+    * `me`:                  Valid instance of `optiga_crypt_t` created using [optiga_crypt_create](#optiga_crypt_create).
+	* `private_key`:      Object ID of the private key stored in OPTIGA. Possible values are from the `optiga_key_id_t `. Argument check for private_key is not done since OPTIGA will provide an error for invalid private_key.
+	* `public_key`:       Pointer to the public key structure for shared secret generation with its properties, must not be NULL. Provide the inputs according to the structure type `public_key_from_host_t`
+	* `export_to_host`:
+		* `TRUE` (1) or Non-Zero value - Exports the generated shared secret to Host.
+		* `FALSE` (0): Stores the generated shared secret into the session object ID acquired by the instance.
+	* `shared_secret`:    Pointer to the shared secret buffer, only if **export_to_host** is TRUE. Otherwise provide NULL as input.
+* **Returns:** 
+	* `OPTIGA_CRYPT_SUCCESS` Successful invocation.
+	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
+	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
+	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
+* **Example:** Refer to the [example_optiga_crypt_ecdh.c](examples/optiga/example_optiga_crypt_ecdh.c)
+* **Note:**
+    * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
+    * Error codes from lower layers will be returned as it is.
+    * The buffer size for shared secret should be appropriately provided by the user
+    * If the user provides **private_key** as session based and **export_to_host** as FALSE, then the shared secret generated will overwrite the private key stored in the session object ID
+    * Tries to access session OID without acquiring session in [`optiga_crypt_ecc_generate_keypair`](#optiga_crypt_ecc_generate_keypair) throws #OPTIGA_CMD_ERROR_INVALID_INPUT error.
+
+# <a name="optiga_crypt_tls_prf_sha256"></a>optiga_crypt_tls_prf_sha256
+
+* **Prototype**
+```c
+    optiga_lib_status_t optiga_crypt_tls_prf_sha256(optiga_crypt_t * me,
+                                                    uint16_t secret,
+                                                    const uint8_t * label,
+                                                    uint16_t label_length,
+                                                    const uint8_t * seed,
+                                                    uint16_t seed_length,
+                                                    uint16_t derived_key_length,
+                                                    bool_t export_to_host,
+                                                    uint8_t * derived_key);
+```
+* **Description:**     Derives a key using the secret stored in OPTIGA. Provides the options to store the derived key into OPTIGA session context or export to the host. The callback registered with instance [`optiga_crypt_create`](#optiga_crypt_create) gets invoked, when the operation is asynchronously completed.
+* **Pre Conditions:**  The application on OPTIGA must be opened using [`optiga_util_open_application`](#optiga_util_open_application).
+* **Arguments:**
+    * `me`:          Valid instance of `optiga_crypt_t` created using [optiga_crypt_create](#optiga_crypt_create).
+	* `secret`:      Object ID of the secret stored in OPTIGA.
+		* `OPTIGA_KEY_ID_SESSION_BASED`: from `optiga_key_id_t`, indicates the secret is available in the session context
+		* or any OPTIGA data object ID(16 bit OID) which holds the secret.
+	* `label`:       Pointer to the label, can be NULL if not applicable.
+	* `label_length`:  Length of the label.
+	* `seed`:  Valid pointer to the seed, must not be NULL.
+	* `seed_length`:    Length of the seed.
+	* `derived_key_length`:    Length of derived key.
+	* `export_to_host`:              
+		* `TRUE` (1) or Non-Zero value: - Exports the derived key to Host.
+		* `FALSE` (0): - Stores the derived key into the session object ID acquired by the instance.
+	* `derived_key`:    Pointer to the valid buffer with a minimum size of `derived_key_length`, in case of exporting the key to host (**export_to_host=TRUE**). Otherwise set to NULL.
+* **Returns:** 
+	* `OPTIGA_CRYPT_SUCCESS` Successful invocation.
+	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
+	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
+	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
+* **Example:** Refer to the [example_optiga_crypt_tls_prf_sha256.c](examples/optiga/example_optiga_crypt_tls_prf_sha256.c)
+* **Note:** 
+    * Exporting the derived key. The minimum length of the output derived key can be 1 byte.
+    * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
+    * Error codes from lower layers will be returned as it is. 
+
+# <a name="optiga_crypt_rsa_generate_keypair"></a>optiga_crypt_rsa_generate_keypair
+
+* **Prototype**
+```c
+    optiga_lib_status_t optiga_crypt_rsa_generate_keypair(optiga_crypt_t * me,
+                                                          optiga_rsa_key_type_t key_type,
+                                                          uint8_t key_usage,
+                                                          bool_t export_private_key,
+                                                          void * private_key,
+                                                          uint8_t * public_key,
+                                                          uint16_t * public_key_length);
+```
+* **Description:**     Generates an RSA key-pair based on the type of the key.
+    * Generate an RSA key pair using OPTIGA.
+    * If export is requested, exports the private key else stores it in the input private key OID.
+    * Always exports the public keys.
+* **Pre Conditions:**  The application on OPTIGA must be opened using [`optiga_util_open_application`](#optiga_util_open_application).
+* **Arguments:**
+    * `me`:          Valid instance of `optiga_crypt_t` created using [optiga_crypt_create](#optiga_crypt_create).
+	* `key_type`:      RSA key type defined by `optiga_rsa_key_type_t`.
+	* `key_usage`:     Key usage defined by `optiga_key_usage_t`.
+	    * Values from #optiga_key_usage can be logically ORed and passed.
+	    * It is ignored if export_private_key is TRUE (1) or non-zero.
+	* `export_private_key`:  
+	    * `TRUE (1)` or a non-zero value - Exports private key to the host. 
+	    * `FALSE (0)` - Exports only public key to the host and writes private key to OPTIGA. The input key_usage is ignored.
+	* `private_key`: Buffer to store private key or private key OID of OPTIGA, must not be NULL.
+	    *  If export_private_key is TRUE, assign a pointer to a buffer to store the generated private key.
+	    *  The size of the buffer must be sufficient enough to accommodate the key type and additional DER encoding formats.
+	    *  If export_private_key is FALSE, assign a pointer to variable of type `optiga_key_id_t`.
+	* `public_key`:    Buffer to store public key, must not be NULL.
+	* `public_key_length`: Initially set as length of public_key, later updated as actual length of public_key.
+* **Returns:** 
+	* `OPTIGA_CRYPT_SUCCESS` Successful invocation.
+	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
+	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
+	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
+* **Example:** Refer to the [example_optiga_crypt_rsa_generate_keypair.c](examples/optiga/example_optiga_crypt_rsa_generate_keypair.c)
+* **Note:** 
+    * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
+    * Error codes from lower layers will be returned as it is. 
+    * RSA key pair generation on OPTIGA can go beyond 50 seconds therefore use a larger value for optiga comms TL_MAX_EXIT_TIMEOUT. The default value is hence set to 180 seconds.
+
+# <a name="optiga_crypt_rsa_sign"></a>optiga_crypt_rsa_sign
+
+* **Prototype**
+```c
+    optiga_lib_status_t optiga_crypt_rsa_sign(optiga_crypt_t * me,
+                                              optiga_rsa_signature_scheme_t signature_scheme,
+                                              const uint8_t * digest,
+                                              uint8_t digest_length,
+                                              optiga_key_id_t private_key,
+                                              uint8_t * signature,
+                                              uint16_t * signature_length,
+                                              uint16_t salt_length);
+```
+* **Description:**     Generates a signature for the given digest using private key stored in OPTIGA.
+    * Generates signature for the input digest.
+    * Exports the generated signature.
+* **Pre Conditions:**  The application on OPTIGA must be opened using [`optiga_util_open_application`](#optiga_util_open_application).
+* **Arguments:**
+    * `me`:          Valid instance of `optiga_crypt_t` created using [optiga_crypt_create](#optiga_crypt_create).
+	* `signature_scheme`:      RSA signature scheme defined by `optiga_rsa_signature_scheme_t`
+	    * `OPTIGA_RSASSA_PKCS1_V15_SHA256` for PKCS v1.5 RSA based signature using SHA256 hash
+	    * `OPTIGA_RSASSA_PKCS1_V15_SHA384` for PKCS v1.5 RSA based signature using SHA384 hash
+	* `digest`:     Digest on which signature is generated.
+	* `digest_length`:  Length of the input digest.
+	* `private_key`: Private key OID to generate signature. This is static private key only.
+	* `signature_length`:    Length of signature. Initial value set as length of buffer, later updated as the actual length of generated signature.
+	    * The size of the buffer must be sufficient enough to accommodate the signature.
+	* `salt_length`: Reserved for future use. Parameter for RSA PSS signature scheme.
+* **Returns:** 
+	* `OPTIGA_CRYPT_SUCCESS` Successful invocation.
+	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
+	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
+	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
+* **Example:** Refer to the [example_optiga_crypt_rsa_sign.c](examples/optiga/example_optiga_crypt_rsa_sign.c)
+* **Note:** 
+    * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
+    * Error codes from lower layers will be returned as it is. 
+
+# <a name="optiga_crypt_rsa_verify"></a>optiga_crypt_rsa_verify
+
+* **Prototype**
+```c
+    optiga_lib_status_t optiga_crypt_rsa_verify(optiga_crypt_t * me,
+                                                optiga_rsa_signature_scheme_t signature_scheme,
+                                                const uint8_t * digest,
+                                                uint8_t digest_length,
+                                                const uint8_t * signature,
+                                                uint16_t signature_length,
+                                                uint8_t public_key_source_type,
+                                                const void * public_key,
+                                                uint16_t salt_length);
+```
+* **Description:**     Verifies the signature over a given digest provided with the input data.
+    * Verifies the signature over the given provided with the input data using public key.
+    * It invokes the callback handler of the instance, when it is asynchronously completed.
+* **Pre Conditions:**  The application on OPTIGA must be opened using [`optiga_util_open_application`](#optiga_util_open_application).
+* **Arguments:**
+    * `me`:          Valid instance of `optiga_crypt_t` created using [optiga_crypt_create](#optiga_crypt_create).
+	* `signature_scheme`:      RSA signature scheme defined by `optiga_rsa_signature_scheme_t`
+	    * `OPTIGA_RSASSA_PKCS1_V15_SHA256` for PKCS v1.5 RSA based signature using SHA256 hash
+	    * `OPTIGA_RSASSA_PKCS1_V15_SHA384` for PKCS v1.5 RSA based signature using SHA384 hash
+	* `digest`:     Digest on which signature is generated.
+	* `digest_length`:  Length of the input digest.
+	* `signature`: Pointer to a given signature buffer, must not be NULL.
+	* `signature_length`:    Length of signature.
+	* `public_key_source_type`: Public key from host / public key of certificate OID from OPTIGA. Value must be one of the below
+	    * `OPTIGA_CRYPT_OID_DATA`, if the public key is to used from the certificate data object from OPTIGA.
+	    * `OPTIGA_CRYPT_HOST_DATA` or Non-Zero value , if the public key is provided by host.
+    * `public_key`: Public key from host / public key of certificate OID. Value must be one of the below
+        * For certificate OID, pointer to an OID value must be passed.
+        * For Public key from host, pointer to #public_key_from_host_t instance.
+	* `salt_length`: Reserved for future use. Parameter for RSA PSS signature scheme.
+* **Returns:** 
+	* `OPTIGA_CRYPT_SUCCESS` Successful invocation.
+	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
+	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
+	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
+* **Example:** Refer to the [example_optiga_crypt_rsa_verify.c](examples/optiga/example_optiga_crypt_rsa_verify.c)
+* **Note:** 
+    * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
+    * Error codes from lower layers will be returned as it is. 
