@@ -243,7 +243,7 @@
                                                 uint16_t * signature_length);
 ```
 * **Description:**     Generates a signature for the given digest using private key stored in OPTIGA. Generates signature for the input digest. Exports the generated signature. The private key oid can be either from the session (volatile) or key store (non volatile). If the private key is not available in the respective OID, this would lead to an error.
-* **Pre Conditions:**  The application on OPTIGA must be opened using #optiga_util_open_application before using this API.
+* **Pre Conditions:**  The application on OPTIGA must be opened using [`optiga_util_open_application`](#optiga_util_open_application). before using this API.
 * **Arguments:**
     * `me`:                  Valid instance of `optiga_crypt_t` created using [optiga_crypt_create](#optiga_crypt_create).
 	* `digest`:              Digest on which signature is generated.
