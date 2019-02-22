@@ -94,7 +94,7 @@
 	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
 	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code.
 	    * Refer to the [Solution Reference Manual](documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
-  * **Example:**  See [example_optiga_crypt_random.c](examples/optiga/example_optiga_crypt_random.c)
+  * **Example:**  See [example_optiga_crypt_random.c](../../blob/master/examples/optiga/example_optiga_crypt_random.c)
   * **Note:**
     * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
     * Error codes from lower layers will be returned as it is.
@@ -117,7 +117,7 @@
 	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
 	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
 	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
-* **Example:**  Refer to the [example_optiga_crypt_hash.c](examples/optiga/example_optiga_crypt_hash.c)
+* **Example:**  Refer to the [example_optiga_crypt_hash.c](../../blob/master/examples/optiga/example_optiga_crypt_hash.c)
 * **Notes:**
     * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
     * Error codes from lower layers will be returned as it is.
@@ -146,7 +146,7 @@
 	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
 	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
 	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
-* **Example:**  Refer to the [example_optiga_crypt_hash.c](examples/optiga/example_optiga_crypt_hash.c)
+* **Example:**  Refer to the [example_optiga_crypt_hash.c](../../blob/master/examples/optiga/example_optiga_crypt_hash.c)
 * **Note:**
     * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
     * Error codes from lower layers will be returned as it is.
@@ -171,7 +171,7 @@
 	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
 	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
 	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
-* **Example:**  Refer to the [example_optiga_crypt_hash.c](examples/optiga/example_optiga_crypt_hash.c)
+* **Example:**  Refer to the [example_optiga_crypt_hash.c](../../blob/master/examples/optiga/example_optiga_crypt_hash.c)
 * **Note:**
     * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
     * Error codes from lower layers will be returned as it is.
@@ -213,7 +213,7 @@
 	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
 	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
 	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
-* **Example:**  Refer to the [example_optiga_crypt_ecc_generate_keypair.c](examples/optiga/example_optiga_crypt_ecc_generate_keypair.c)
+* **Example:**  Refer to the [example_optiga_crypt_ecc_generate_keypair.c](../../blob/master/examples/optiga/example_optiga_crypt_ecc_generate_keypair.c)
 * **Note:**
     * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
     * Error codes from lower layers will be returned as it is.
@@ -243,7 +243,7 @@
 	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
 	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
 	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
-* **Example:** Refer to the [example_optiga_crypt_ecdsa_sign.c](examples/optiga/example_optiga_crypt_ecdsa_sign.c)
+* **Example:** Refer to the [example_optiga_crypt_ecdsa_sign.c](../../blob/master/examples/optiga/example_optiga_crypt_ecdsa_sign.c)
 * **Note:**
     * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
     * Error codes from lower layers will be returned as it is.
@@ -304,7 +304,7 @@
 	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
 	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
 	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
-* **Example:** Refer to the [example_optiga_crypt_ecdsa_verify.c](examples/optiga/example_optiga_crypt_ecdsa_verify.c)
+* **Example:** Refer to the [example_optiga_crypt_ecdsa_verify.c](../../blob/master/examples/optiga/example_optiga_crypt_ecdsa_verify.c)
 * **Note:**
     * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
     * Error codes from lower layers will be returned as it is.
@@ -336,7 +336,7 @@
 	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
 	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
 	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
-* **Example:** Refer to the [example_optiga_crypt_ecdh.c](examples/optiga/example_optiga_crypt_ecdh.c)
+* **Example:** Refer to the [example_optiga_crypt_ecdh.c](../../blob/master/examples/optiga/example_optiga_crypt_ecdh.c)
 * **Note:**
     * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
     * Error codes from lower layers will be returned as it is.
@@ -379,7 +379,7 @@
 	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
 	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
 	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
-* **Example:** Refer to the [example_optiga_crypt_tls_prf_sha256.c](examples/optiga/example_optiga_crypt_tls_prf_sha256.c)
+* **Example:** Refer to the [example_optiga_crypt_tls_prf_sha256.c](../../blob/master/examples/optiga/example_optiga_crypt_tls_prf_sha256.c)
 * **Note:** 
     * Exporting the derived key. The minimum length of the output derived key can be 1 byte.
     * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
@@ -422,7 +422,7 @@
 	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
 	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
 	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
-* **Example:** Refer to the [example_optiga_crypt_rsa_generate_keypair.c](examples/optiga/example_optiga_crypt_rsa_generate_keypair.c)
+* **Example:** Refer to the [example_optiga_crypt_rsa_generate_keypair.c](../../blob/master/examples/optiga/example_optiga_crypt_rsa_generate_keypair.c)
 * **Note:** 
     * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
     * Error codes from lower layers will be returned as it is. 
@@ -461,7 +461,7 @@
 	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
 	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
 	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
-* **Example:** Refer to the [example_optiga_crypt_rsa_sign.c](examples/optiga/example_optiga_crypt_rsa_sign.c)
+* **Example:** Refer to the [example_optiga_crypt_rsa_sign.c](../../blob/master/examples/optiga/example_optiga_crypt_rsa_sign.c)
 * **Note:** 
     * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
     * Error codes from lower layers will be returned as it is. 
@@ -505,7 +505,7 @@
 	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
 	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
 	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
-* **Example:** Refer to the [example_optiga_crypt_rsa_verify.c](examples/optiga/example_optiga_crypt_rsa_verify.c)
+* **Example:** Refer to the [example_optiga_crypt_rsa_verify.c](../../blob/master/examples/optiga/example_optiga_crypt_rsa_verify.c)
 * **Note:** 
     * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
     * Error codes from lower layers will be returned as it is. 
