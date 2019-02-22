@@ -5,6 +5,7 @@
 
   * optiga_crypt.h
     * [optiga_crypt_create](#optiga_crypt_create)
+    * [optiga_crypt_destroy](#optiga_crypt_destroy)
     * [optiga_crypt_random](#optiga_crypt_random)
     * [optiga_crypt_hash_start](#optiga_crypt_hash_start)
     * [optiga_crypt_hash_update](#optiga_crypt_hash_update)
@@ -24,34 +25,33 @@
     * [optiga_crypt_rsa_generate_pre_master_secret](#optiga_crypt_rsa_generate_pre_master_secret)
     * [OPTIGA_CRYPT_SET_COMMS_PROTOCOL_VERSION](#OPTIGA_CRYPT_SET_COMMS_PROTOCOL_VERSION)
     * [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
-    * [optiga_crypt_destroy](#optiga_crypt_destroy)
 
 [tocend]: # (toc end)
 
 # <a name="optiga_crypt_create"></a>optiga_crypt_create
 
-  * **Prototype**
+* **Prototype**
 	```c
     optiga_crypt_t* optiga_crypt_create(uint8_t optiga_instance_id,
                                         callback_handler_t handler,
                                         void * caller_context);
 	```
-  * **Description:**  Create an instance of `optiga_crypt_t`.
+* **Description:**  Create an instance of `optiga_crypt_t`.
 	* Stores the callers context and callback handler.
 	* Allocate memory for `optiga_crypt_t`.
-  * **Pre Conditions:**  None
-  * **Arguments:**
+* **Pre Conditions:**  None
+* **Arguments:**
 	* `optiga_instance_id`:  Indicates the OPTIGA instance to be associated with `optiga_crypt_t`. Value should be defined as below
 	  * `OPTIGA_INSTANCE_ID_0`: Indicate created instance will be part of OPTIGA with slave address 0x30.
 	* `handler`: Valid pointer to callback function
 	* `caller_context`: Pointer to upper layer context, contains user context data
-  * **Returns:** 
+* **Returns:** 
 	* `optiga_crypt_t` On success function will return pointer of `optiga_crypt_t`
 	* `NULL` Either of one:
 	  * Input arguments are NULL.
 	  * OPTIGA_CMD_MAX_REGISTRATIONS number of instances are already created.
 	  * Low layer function fails.
-  * **Example:**
+* **Example:**
   ```c
         void example_optiga_crypt_create(void)
         {
@@ -66,21 +66,43 @@
              }
         }
   ```
+* **Note:** This API is implemented in synchronous mode.
+
+[Top](#top)
+
+# <a name="optiga_crypt_destroy"></a>optiga_crypt_destroy
+
+* **Prototype**
+	```c
+    optiga_lib_status_t optiga_crypt_destroy(optiga_crypt_t * me);
+	```
+* **Description:**  Destroys the `optiga_crypt_t` instance. De-allocate the memory of the `optiga_crypt_t` instance.
+* **Pre Conditions:**  An instance of optiga_crypt using [`optiga_crypt_create`](#optiga_crypt_create) must be available.
+* **Arguments:**
+	* `me`:  Valid instance of `optiga_crypt_t`.
+* **Returns:** 
+    * `OPTIGA_CRYPT_SUCCESS` Successful invocation.
+	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT`  Wrong Input arguments provided.
+	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
+* **Example:** N/A
+* **Note:** 
+    * User must take care to nullify the instance pointer.
+    * Invoke this API only after all the asynchronous process is completed otherwise the behavior of software stack is not defined.
 
 [Top](#top)
 
 # <a name="optiga_crypt_random"></a>optiga_crypt_random
 
-  * **Prototype**
+* **Prototype**
 	```c
 	optiga_lib_status_t optiga_crypt_random(optiga_crypt_t * me,
                                             optiga_rng_type_t rng_type,
                                             uint8_t * random_data,
                                             uint16_t random_data_length);
 	```
-  * **Description:**  Generates the requested random stream of data for the user provided length. Invokes `optiga_cmd_get_random` API, based on the input arguments to retrieve random data. 
-  * **Pre Conditions:**  The application on OPTIGA must be opened using `optiga_util_open_application` before using this API.
-  * **Arguments:**
+* **Description:**  Generates the requested random stream of data for the user provided length. Invokes `optiga_cmd_get_random` API, based on the input arguments to retrieve random data. 
+* **Pre Conditions:**  The application on OPTIGA must be opened using `optiga_util_open_application` before using this API.
+* **Arguments:**
     * `me`: Valid instance of `optiga_crypt_t` created using [optiga_crypt_create](#optiga_crypt_create).
 	* `rng_type`:  Type of random number generator
 	  * The input must be from `optiga_rng_type`.
@@ -91,14 +113,14 @@
 	* `random_data_length`: Length of random data to be generated.
 	    *  Range should be 8 - 256 bytes.
 	    *  Length validation is not done, since OPTIGA will provide an error for invalid random_data_length.
-  * **Returns:** 
+* **Returns:** 
     * `OPTIGA_CRYPT_SUCCESS` Successful invocation.
 	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT`  Wrong Input arguments provided.
 	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
 	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code.
 	    * Refer to the [Solution Reference Manual](../blob/master/documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
-  * **Example:**  See [example_optiga_crypt_random.c](../blob/master/examples/optiga/example_optiga_crypt_random.c)
-  * **Note:**
+* **Example:**  See [example_optiga_crypt_random.c](../blob/master/examples/optiga/example_optiga_crypt_random.c)
+* **Note:**
     * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
     * Error codes from lower layers will be returned as it is.
     * The maximum value of the `random_data_length` parameter is size of buffer `random_data`. In case the value is greater than buffer size, memory corruption can occur.
@@ -534,5 +556,297 @@
 * **Note:** 
     * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
     * Error codes from lower layers will be returned as it is. 
+
+[Top](#top)
+
+# <a name="optiga_crypt_rsa_generate_pre_master_secret"></a>optiga_crypt_rsa_generate_pre_master_secret
+
+* **Prototype**
+```c
+    optiga_lib_status_t optiga_crypt_rsa_generate_pre_master_secret(optiga_crypt_t * me,
+                                                                    const uint8_t * optional_data,
+                                                                    uint16_t optional_data_length,
+                                                                    uint16_t pre_master_secret_length);
+```
+* **Description:**     Generates a pre-master secret for RSA key exchange and stores in the acquired session
+    * Invokes `optiga_cmd_get_random`, based on the input arguments.
+    * Generates the pre-master secret
+    * Pre-master secret is stored in session OID.
+* **Pre Conditions:**  The application on OPTIGA must be opened using [`optiga_util_open_application`](#optiga_util_open_application).
+* **Arguments:**
+    * `me`:          Valid instance of `optiga_crypt_t` created using [optiga_crypt_create](#optiga_crypt_create).
+	* `optional_data`:      RSA signature scheme defined by `optiga_rsa_signature_scheme_t`
+	    * Can be set to NULL, if not required
+	* `optional_data_length`:     Length of the optional data provided. It is ignored if optional_data is NULL
+	    * Value should be less than 40 bytes
+	    * Difference in shared secret length and optional data length is less than 8 bytes
+	* `pre_master_secret_length`:  Length of the shared secret to be generated.
+	    * Length validation for more than maximum length is not done, since OPTIGA will provide an error for an invalid shared secret length. 
+* **Returns:** 
+	* `OPTIGA_CRYPT_SUCCESS` Successful invocation.
+	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
+	    * `optional_data_length` is more than 40 bytes
+	    * Difference in shared secret length and optional data length is less than 8 bytes
+	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
+	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](../blob/master/documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
+* **Example:** Refer to the [example_optiga_crypt_encrypt_session.c](../blob/master/examples/optiga/example_optiga_crypt_encrypt_session.c)
+* **Note:** 
+    * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
+    * Error codes from lower layers will be returned as it is.
+    * Pre Master Secret :
+        *  Minimum length of generated pre master secret is 8 bytes.
+        *  The maximum length supported by OPTIGA is 48 bytes.
+        *  It is a concatenation of optional data and random secret.
+
+[Top](#top)
+
+# <a name="optiga_crypt_rsa_encrypt_message"></a>optiga_crypt_rsa_encrypt_message
+
+* **Prototype**
+```c
+    optiga_lib_status_t optiga_crypt_rsa_encrypt_message(optiga_crypt_t * me,
+                                                         optiga_rsa_encryption_scheme_t encryption_scheme,
+                                                         const uint8_t * message,
+                                                         uint16_t message_length,
+                                                         const uint8_t * label,
+                                                         uint16_t label_length,
+                                                         uint8_t public_key_source_type,
+                                                         const void * public_key,
+                                                         uint8_t * encrypted_message,
+                                                         uint16_t * encrypted_message_length);
+```
+* **Description:**     Encrypts message using RSA public key which is either provided by the host or stored in OPTIGA.
+    * Provides the input message to OPTIGA for encryption.
+    * Uses the RSA public key either provided by the host or the OID referring to public key certificate in OPTIGA.
+    * The callback registered with instance [`optiga_crypt_create`](#optiga_crypt_create) gets invoked, when the operation is asynchronously completed.
+* **Pre Conditions:**  The application on OPTIGA must be opened using [`optiga_util_open_application`](#optiga_util_open_application).
+* **Arguments:**
+    * `me`:             Valid instance of `optiga_crypt_t` created using [optiga_crypt_create](#optiga_crypt_create).
+	* `encryption_scheme`:      RSA encryption scheme.
+	    * `OPTIGA_RSAES_PKCS1_V15`
+	* `message`:        Pointer to message to be encrypted.
+	* `message_length`: Length of the message to be encrypted.
+	* `label`:          Pointer to a label (Reserved for future use).
+	* `label_length`:    Length of the label (Reserved for future use).
+	* `public_key_source_type`: Public key from host / public key of certificate OID from OPTIGA. Value must be one of the below
+	    * `OPTIGA_CRYPT_OID_DATA`, if the public key is to be used from the certificate data object from OPTIGA.
+	    * `OPTIGA_CRYPT_HOST_DATA` or Non-Zero value , if the public key is provided by host.
+    * `public_key`:     Public key from host / public key of certificate OID. Value must be one of the below
+        * For certificate OID, pointer to OID value must be passed.
+        * For Public key from host, pointer to #public_key_from_host_t instance.
+    * `encrypted_message`: Pointer to buffer to store encrypted message.
+    * `encrypted_message_length`: Pointer to length of the encrypted message. Should be initialised with the size of the `encrypted_message` buffer 
+* **Returns:** 
+	* `OPTIGA_CRYPT_SUCCESS` Successful invocation.
+	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
+	    * `optional_data_length` is more than 40 bytes
+	    * Difference in shared secret length and optional data length is less than 8 bytes
+	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
+	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](../blob/master/documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
+* **Example:** Refer to the [example_optiga_crypt_encrypt_message.c](../blob/master/examples/optiga/example_optiga_crypt_encrypt_message.c)
+* **Note:** 
+    * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
+    * Error codes from lower layers will be returned as it is.
+    * `encrypted_message_length` Initially, it contains the size of buffer provided by user to store the encrypted data. On successful encryption, this value is updated with actual length of the encrypted data. In case of any error, the value is set to 0.
+
+[Top](#top)
+
+# <a name="optiga_crypt_rsa_encrypt_session"></a>optiga_crypt_rsa_encrypt_session
+
+* **Prototype**
+```c
+    optiga_lib_status_t optiga_crypt_rsa_encrypt_session(optiga_crypt_t * me,
+                                                         optiga_rsa_encryption_scheme_t encryption_scheme,
+                                                         const uint8_t * label,
+                                                         uint16_t label_length,
+                                                         uint8_t public_key_source_type,
+                                                         const void * public_key,
+                                                         uint8_t * encrypted_message,
+                                                         uint16_t * encrypted_message_length);
+```
+* **Description:**     Encrypts session data using RSA public key which is either provided by the host or stored in OPTIGA.
+    * Provides the session OID to OPTIGA for encrypting the session data.
+    * Uses the RSA public key either provided by host or the OID referring to public key certificate in OPTIGA.
+    * The callback registered with instance (#optiga_crypt_create) gets invoked, when the operation is asynchronously completed.
+* **Pre Conditions:**  
+    * The application on OPTIGA must be opened using [`optiga_util_open_application`](#optiga_util_open_application).
+    * A session OID must be acquired using [`optiga_crypt_rsa_generate_pre_master_secret`](#optiga_crypt_rsa_generate_pre_master_secret) otherwise `OPTIGA_CMD_ERROR_INVALID_INPUT` is returned.
+* **Arguments:**
+    * `me`:             Valid instance of `optiga_crypt_t` created using [optiga_crypt_create](#optiga_crypt_create).
+	* `encryption_scheme`:      RSA encryption scheme.
+	    * `OPTIGA_RSAES_PKCS1_V15`
+	* `label`:       Pointer to a label (used only is case of RSAES_OAEP_SHA256 otherwise ignored).
+	* `label_length`: Length of the label (used only is case of RSAES_OAEP_SHA256 otherwise ignored).
+	* `public_key_source_type`: Public key from host / public key of certificate OID from OPTIGA. Value must be one of the below
+	    * `OPTIGA_CRYPT_OID_DATA`, if the public key is to be used from the certificate data object from OPTIGA.
+	    * `OPTIGA_CRYPT_HOST_DATA` or Non-Zero value , if the public key is provided by host.
+    * `public_key`:     Public key from host / public key of certificate OID. Value must be one of the below
+        * For certificate OID, pointer to OID value must be passed.
+        * For Public key from host, pointer to `public_key_from_host_t` instance.
+    * `encrypted_message`: Pointer to buffer to store encrypted message.
+    * `encrypted_message_length`: Pointer to length of the encrypted message. Should be initialised with the size of the `encrypted_message` buffer 
+* **Returns:** 
+	* `OPTIGA_CRYPT_SUCCESS` Successful invocation.
+	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
+	    * `optional_data_length` is more than 40 bytes
+	    * Difference in shared secret length and optional data length is less than 8 bytes
+	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
+	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](../blob/master/documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
+* **Example:** Refer to the [example_optiga_crypt_encrypt_session.c](../blob/master/examples/optiga/example_optiga_crypt_encrypt_session.c)
+* **Note:** 
+    * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
+    * Error codes from lower layers will be returned as it is.
+    * `encrypted_message_length` Initially, it contains the size of buffer provided by user to store the encrypted data. On successful encryption, this value is updated with actual length of the encrypted data. In case of any error, the value is set to 0.
+
+[Top](#top)
+
+# <a name="optiga_crypt_rsa_decrypt_and_export"></a>optiga_crypt_rsa_decrypt_and_export
+
+* **Prototype**
+```c
+    optiga_lib_status_t optiga_crypt_rsa_decrypt_and_export(optiga_crypt_t * me,
+                                                            optiga_rsa_encryption_scheme_t encryption_scheme,
+                                                            const uint8_t * encrypted_message,
+                                                            uint16_t encrypted_message_length,
+                                                            const uint8_t * label,
+                                                            uint16_t label_length,
+                                                            optiga_key_id_t private_key,
+                                                            uint8_t * message,
+                                                            uint16_t * message_length);
+```
+* **Description:**     Decrypts input data using RSA private key from OPTIGA and exports the decrypted data to the host.
+    * Provides the input data from decryption.
+    * Uses the RSA private key from OPTIGA that is referred by #optiga_key_id_t.
+    * Decrypted data is exported to the host.
+    * The callback registered with instance [`optiga_crypt_create`](#optiga_crypt_create) gets invoked, when the operation is asynchronously completed.
+* **Pre Conditions:**  
+    * The application on OPTIGA must be opened using [`optiga_util_open_application`](#optiga_util_open_application).
+    * A session OID must be acquired using [`optiga_crypt_rsa_generate_pre_master_secret`](#optiga_crypt_rsa_generate_pre_master_secret) otherwise `OPTIGA_CMD_ERROR_INVALID_INPUT` is returned.
+* **Arguments:**
+    * `me`:             Valid instance of `optiga_crypt_t` created using [optiga_crypt_create](#optiga_crypt_create).
+	* `encryption_scheme`:      RSA encryption scheme.
+	    * `OPTIGA_RSAES_PKCS1_V15`
+    * `encrypted_message`: Pointer to the data to be decrypted.
+    * `encrypted_message_length`: Length of the data to be decrypted.
+	* `label`:       Pointer to a label (used only is case of RSAES_OAEP_SHA256 otherwise ignored).
+	* `label_length`: Length of the label (used only is case of RSAES_OAEP_SHA256 otherwise ignored).
+	* `private_key`: RSA private key in OPTIGA
+    * `message`:     Pointer to buffer to store decrypted message.
+    * `message_length`:     Pointer to length of the decrypted message.
+
+* **Returns:** 
+	* `OPTIGA_CRYPT_SUCCESS` Successful invocation.
+	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
+	    * `optional_data_length` is more than 40 bytes
+	    * Difference in shared secret length and optional data length is less than 8 bytes
+	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
+	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](../blob/master/documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
+* **Example:** Refer to the [example_optiga_crypt_decrypt.c](../blob/master/examples/optiga/example_optiga_crypt_decrypt.c)
+* **Note:** 
+    * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
+    * Error codes from lower layers will be returned as it is.
+    * `message_length` Initially, it contains the size of buffer provided by user to store the decrypted data. On successful dencryption, this value is updated with actual length of the decrypted data. In case of any error, the value is set to 0.
+
+[Top](#top)
+
+# <a name="optiga_crypt_rsa_decrypt_and_store"></a>optiga_crypt_rsa_decrypt_and_store
+
+* **Prototype**
+```c
+    optiga_lib_status_t optiga_crypt_rsa_decrypt_and_store(optiga_crypt_t * me,
+                                                           optiga_rsa_encryption_scheme_t encryption_scheme,
+                                                           const uint8_t * encrypted_message,
+                                                           uint16_t encrypted_message_length,
+                                                           const uint8_t * label,
+                                                           uint16_t label_length,
+                                                           optiga_key_id_t private_key);
+```
+* **Description:**     Decrypts input data using RSA private key from OPTIGA and stores it in a OPTIGA session.
+    * Provides the input data for decryption.
+    * Uses the RSA private key from OPTIGA that is referred by #optiga_key_id_t.
+    * Stores the decrypted data in the acquired OPTIGA session.
+    * The callback registered with instance [`optiga_crypt_create`](#optiga_crypt_create) gets invoked, when the operation is asynchronously completed.
+* **Pre Conditions:**  
+    * The application on OPTIGA must be opened using [`optiga_util_open_application`](#optiga_util_open_application).
+    * A session OID must be acquired using [`optiga_crypt_rsa_generate_pre_master_secret`](#optiga_crypt_rsa_generate_pre_master_secret) otherwise `OPTIGA_CMD_ERROR_INVALID_INPUT` is returned.
+* **Arguments:**
+    * `me`:             Valid instance of `optiga_crypt_t` created using [optiga_crypt_create](#optiga_crypt_create).
+	* `encryption_scheme`:      RSA encryption scheme.
+	    * `OPTIGA_RSAES_PKCS1_V15`
+    * `encrypted_message`: Pointer to the data to be decrypted.
+    * `encrypted_message_length`: Length of the data to be decrypted.
+	* `label`:       Pointer to a label (Reserved for future use).
+	* `label_length`: Length of the label (Reserved for future use).
+	* `private_key`: RSA private key in OPTIGA
+
+* **Returns:** 
+	* `OPTIGA_CRYPT_SUCCESS` Successful invocation.
+	* `OPTIGA_CRYPT_ERROR_INVALID_INPUT` Wrong Input arguments provided.
+	    * `optional_data_length` is more than 40 bytes
+	    * Difference in shared secret length and optional data length is less than 8 bytes
+	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
+	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](../blob/master/documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
+* **Example:** Refer to the [example_optiga_crypt_decrypt.c](../blob/master/examples/optiga/example_optiga_crypt_decrypt.c)
+* **Note:** 
+    * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
+    * Error codes from lower layers will be returned as it is.
+
+[Top](#top)
+
+# <a name="OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL"></a>OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL
+
+* **Prototype**
+```c
+    #define OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL(p_instance, protection_level) \
+    { \
+        optiga_crypt_set_comms_params(p_instance, \
+                                             OPTIGA_COMMS_PROTECTION_LEVEL, \
+                                             protection_level);\
+    }
+```
+* **Description:**     Enables the protected I2C communication with OPTIGA.
+    * Sets the protection mode for the supplied instance.
+    * Call this function before calling the service layer API which requires protection.
+* **Pre Conditions:**  
+    * `OPTIGA_COMMS_SHIELDED_CONNECTION` macro must be defined.
+    * `OPTIGA_CRYPT_SET_COMMS_PROTOCOL_VERSION` function must be called prior to set the required protocol version
+        * Currently only Pre-shared Secret based version is supported.
+* **Arguments:**
+    * `p_instance`:   Valid pointer to an instance
+	* `protection_level`:      Required protection mode
+	    * `OPTIGA_COMMS_NO_PROTECTION` : Command and response is unprotected
+	    * `OPTIGA_COMMS_COMMAND_PROTECTION` : Command is protected and response is unprotected
+	    * `OPTIGA_COMMS_RESPONSE_PROTECTION` : Command is unprotected and response is protected
+	    * `OPTIGA_COMMS_FULL_PROTECTION` : Both command and response is protected
+	    * To re-establish secure channel, bitwise-OR protection_level with `OPTIGA_COMMS_RE_ESTABLISH` 
+
+* **Returns:** None
+* **Example:** Refer to the [example_optiga_util_write_data.c](../blob/master/examples/optiga/example_optiga_util_write_data.c)
+* **Note:** None
+
+[Top](#top)
+
+# <a name="OPTIGA_CRYPT_SET_COMMS_PROTOCOL_VERSION"></a>OPTIGA_CRYPT_SET_COMMS_PROTOCOL_VERSION
+
+* **Prototype**
+```c
+    #define OPTIGA_CRYPT_SET_COMMS_PROTOCOL_VERSION(p_instance, version) \
+    { \
+        optiga_crypt_set_comms_params(p_instance, \
+                                             OPTIGA_COMMS_PROTOCOL_VERSION, \
+                                             version);\
+    }
+```
+* **Description:**     Select the protocol version required for the I2C protected communication.
+    * Select the protocol version for the supplied instance.
+* **Pre Conditions:**  
+    * `OPTIGA_COMMS_SHIELDED_CONNECTION` macro must be defined.
+* **Arguments:**
+    * `p_instance`:   Valid pointer to an instance
+	* `version`:      Required protocol version
+	    * `OPTIGA_COMMS_PROTOCOL_VERSION_PRE_SHARED_SECRET` : Pre-shared Secret based protocol version
+* **Returns:** None
+* **Example:** Refer to the [example_optiga_crypt_rsa_encrypt_session.c](../blob/master/examples/optiga/example_optiga_crypt_rsa_encrypt_session.c)
+* **Note:** None
 
 [Top](#top)
