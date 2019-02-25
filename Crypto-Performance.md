@@ -1,5 +1,5 @@
 
-I2C Fast Mode (400KHz)
+I<sup>2</sup>C Fast Mode (400KHz)
 * Without power limitation
 * @ 25°C
 * VCC = 3.3V
