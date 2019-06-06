@@ -5,7 +5,7 @@ The OPTIGA™ Shielded Connection enables a protected (Integrity and Confidentia
 ![](https://github.com/Infineon/Assets/blob/master/Pictures/optiga_trust_m_shielded_connection.jpg)
 
 This section provides information regarding the set up and usage of Shielded Connection in the target device application.
-The OPTIGA™ supports the Shielded Connection using a pre-shared secret (Platform Binding Secret) between the OPTIGA™ and a corresponding host platform.  [Infineon I<sup>2</sup>C protocol specification v2.02](documents/Infineon_I2C_Protocol_v2.02.pdf) explains internal details of establishing the shielded connection; e.g., negotiation and crypto algorithms used for the protection in the section Presentation Layer.
+The OPTIGA™ supports the Shielded Connection using a pre-shared secret (Platform Binding Secret) between the OPTIGA™ and a corresponding host platform.  [Infineon I<sup>2</sup>C protocol specification v2.02](https://github.com/Infineon/optiga-trust-m/blob/master/documents/Infineon_I2C_Protocol_v2.02.pdf) explains internal details of establishing the shielded connection; e.g., negotiation and crypto algorithms used for the protection in the section Presentation Layer.
 
 ## Setup
 
