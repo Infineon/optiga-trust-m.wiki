@@ -1,16 +1,17 @@
-The implementation of the Platform Abstraction Layer (PAL) need to be updated in order to migrate to a new
+The implementation of Platform Abstraction Layer (PAL) needs to be updated in order to migrate to a new
 target platform.
 
-The PAL reference code for the XMC4500 Relax kit is provided as part of package which can be used. The
-implementation can be found in “/pal/xmc4500” and the header files are available in
-“/optiga/include” with the required APIs used by upper layers. The header files are platform
-agnostic and would not require any changes. The low level drivers used by PAL for XMC4500 are configured and
+The PAL reference code for the XMC4800 IoT connectivity kit is provided as part of package which can be used.
+The implementation can be found in “<INSTALLDIR>/pal/xmc4800” and the header files are available in
+“<INSTALLDIR>/optiga/include” with the required APIs used by upper layers. The header files are platform
+agnostic and would not require any changes. The low level drivers used by PAL for XMC4800 are configured and
 generated using DAVE™.
 
-## Communication with OPTIGA™ Trust M1
+## Communication with OPTIGA™ Trust M
+
 The hardware/platform resource configuration with respect to I2C master and GPIOs (Vdd and Reset) are to be
 updated in pal_ifx_i2c_config.c. These configurations are used by the IFX I2C implementation to communicate
-with OPTIGA™ Trust M1.
+with OPTIGA™ Trust M.
 
 ### Update I2C master platform specific context[e.g. (void)&i2c_master_0]
 
@@ -39,7 +40,7 @@ pal_i2c_t optiga_pal_i2c_context_0 =
 pal_gpio_t optiga_vdd_0 =
 {
     // Platform specific GPIO context for the pin used to toggle Vdd
-    (void)&pin_3_
+    (void*)&vdd_pin
 };
 
 /**
@@ -48,7 +49,7 @@ pal_gpio_t optiga_vdd_0 =
  pal_gpio_t optiga_reset_0 =
 {
     // Platform specific GPIO context for the pin used to toggle Reset
-    (void)&pin_3_
+    (void*)&reset_pin
 };
 ```
 
@@ -66,11 +67,11 @@ bitrate kind of operations
 A few target platforms, the I2C master driver initialization (`pal_i2c_init`) is done during the platform start up. In
 such an environment, there is no need to implement pal_i2c_init and `pal_i2c_deinit` functions. Otherwise,
 these (`pal_i2c_init` & `pal_i2c_deinit`) functions must be implemented as per the upper layer expectations based
-on the need. The details of these expectations are available in the [Host library API documentation (chm)](https://github.com/Infineon/optiga-trust-m/blob/master/documents/OPTIGA_Trust_M1_Host_Library_Documentation.chm).
+on the need. The details of these expectations are available in the [Host library API documentation (chm)](https://github.com/Infineon/optiga-trust-m/blob/master/documents/OPTIGA_Trust_M_V1_Host_Library_Documentation.chm).
 
-The reference implementation of PAL I2C based on XMC4500 Relax kit does not need to have the platform I2C
-driver initialization explicitly done as part of pal_i2c_init as it is taken care by the DAVE™ library initialization.
-Hence `pal_i2c_init` & `pal_i2c_deinit` are not implemented.
+The reference implementation of PAL I2C based on XMC4800 IoT connectivity kit does not need to have the
+platform I2C driver initialization explicitly done as part of pal_i2c_init as it is taken care by the DAVE™ library
+initialization. Hence pal_i2c_init & pal_i2c_deinit are not implemented.
 
 In addition to the above specified APIs, the PAL I2C must handle the events from the low level I2C driver and
 invoke the upper layer handlers registered with PAL I2C context for the respective transaction as shown in the
@@ -87,7 +88,7 @@ void i2c_master_end_of_transmit_callback(void)
 In above example the I2C driver callback, when transmission is successful invokes the handler to inform the
 result.
 
-### Update PAL GPIO [pal_gpio.c] to power on and reset the OPTIGA™ Trust M1
+### Update PAL GPIO [pal_gpio.c] to power on and reset the OPTIGA™ Trust M
 
 1. `pal_gpio_set_high`
 2. `pal_gpio_set_low`
@@ -143,7 +144,7 @@ void pal_os_event_trigger_registered_callback(void)
 }
 ```
 
-## Reference code on XMC4500 for communicating with OPTIGA™ Trust M1
+## Reference code on XMC4800 for communicating with OPTIGA™ Trust M
 ```c
 static volatile uint32_t optiga_pal_event_status;
 static void optiga_pal_i2c_event_handler(void* upper_layer_ctx, uint8_t event);
