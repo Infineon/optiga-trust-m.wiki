@@ -1,8 +1,8 @@
 The possible error codes returned from the security chip are listed in Table below (for more details please refer to the [Solution Reference Manual](https://github.com/Infineon/optiga-trust-m/blob/master/documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)). If multiple commands happen to produce
 subsequent errors then only the highest-numbered error code is stored.
 
-_**Note: The error code will be returned in the following form: _
-_**0x8001**, where the last byte corresponds to the error code in the table below, in this case "Invalid Object ID"**_
+_**Note: The error code will be returned in the following form: 
+**0x8001**, where the last byte corresponds to the error code in the table below, in this case "Invalid Object ID"**_
 
 
 | Field         | Code  | Description |
