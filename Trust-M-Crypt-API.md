@@ -334,7 +334,7 @@
 		* `OPTIGA_CRYPT_OID_DATA`: if the public key is to used from the certificate data object from OPTIGA.
 		* `OPTIGA_CRYPT_HOST_DATA`: if the public key is provided by host.
 	* `public_key`:    Public key from host / OID of certificate object. Value must be one of the below
-		* For certificate OID, pointer OID value must be passed.
+		* For certificate OID, pointer OID value must be passed (pointer to the uint16 type with the OID of the certificate).
 		* For Public key from host, pointer to `public_key_from_host_t` instance.
 * **Returns:** 
 	* `OPTIGA_CRYPT_SUCCESS` Successful invocation.
@@ -544,7 +544,7 @@
 	    * `OPTIGA_CRYPT_OID_DATA`, if the public key is to used from the certificate data object from OPTIGA.
 	    * `OPTIGA_CRYPT_HOST_DATA` or Non-Zero value , if the public key is provided by host.
     * `public_key`: Public key from host / public key of certificate OID. Value must be one of the below
-        * For certificate OID, pointer to an OID value must be passed.
+        * For certificate OID, pointer to an OID value must be passed (pointer to the uint16 type with the OID of the certificate).
         * For Public key from host, pointer to #public_key_from_host_t instance.
 	* `salt_length`: Reserved for future use. Parameter for RSA PSS signature scheme.
 * **Returns:** 
