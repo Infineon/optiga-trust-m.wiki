@@ -25,7 +25,7 @@ For all measurements optimization level "-Os" has been selected. The setup witho
 | 2.7
 | rowspan="4"| 2.9
 |-
-| ECC + Protected Update + <br /> RND + TLS PRF
+| ECC; Protected Update; RND; TLS PRF
 | 5.2
 |-
 |  RSA
