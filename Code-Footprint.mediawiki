@@ -5,9 +5,9 @@ The setup based on the [https://github.com/Infineon/getstarted-optiga-trust-m/tr
 
 The following generated map files were used for calculations:
 
-* [https://github.com/Infineon/Assets/blob/master/Tools/xmc4800_optiga_example_optimisation_allfunc.map All Functions, -s Optimisation]
-* [https://github.com/Infineon/Assets/blob/master/Tools/xmc4800_optiga_example_optimisation_norsa.map All Functions, -s Optimisation, No RSA Support]
-* [https://github.com/Infineon/Assets/blob/master/Tools/xmc4800_optiga_example_optimisation_norsa_nosc.map All Functions, -s Optimisation, No RSA Support, No Shielded Communication]
+* [https://github.com/Infineon/Assets/blob/master/Tools/xmc4800_optiga_example_optimisation_allfunc.map ECC; Protected Update; RND; TLS PRF; RSA; Shielded Communication, -s Optimisation]
+* [https://github.com/Infineon/Assets/blob/master/Tools/xmc4800_optiga_example_optimisation_norsa.map ECC; Protected Update; RND; TLS PRF; ''NO'' RSA; Shielded Communication, -s Optimisation]
+* [https://github.com/Infineon/Assets/blob/master/Tools/xmc4800_optiga_example_optimisation_norsa_nosc.map ECC; Protected Update; RND; TLS PRF; ''NO'' RSA; ''NO'' Shielded Communication, -s Optimisation]
 
 The following tool has been used to analyse map files: [http://www.sikorskiy.net/prj/amap/ AMAP]
 For all measurements optimization level "-Os" has been selected. The setup without optimization might take up to 100% of the showed here code footprint
