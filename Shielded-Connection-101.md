@@ -331,5 +331,5 @@ data object read data operation.
 a process of updating the platform binding secret periodically using the shielded connection at runtime.
 
 ## Security Counter
-If you are using the shielded connection be aware that it has an impact on the security counter of the secure element.
-Each time the shielded connection is established between host MCU and the secure element te security counter is incremented. If a certain threshold is reached the MCU has to backoff and wait. (times can be found the the Solution Reference Manual). After each power up of the device the shielded connection will be newly set up which affects the security counter. 
+If you are using the  OPTIGA™ Shielded Connection be aware that it has an impact on the security counter of the secure element.
+Each time the shielded connection is established between host MCU and the secure element the security counter is incremented. If a certain threshold is reached the MCU has to backoff and wait. (times can be found in the Solution Reference Manual). After each power up of the device the shielded connection will be newly set up which affects the security counter. 
