@@ -329,3 +329,7 @@ data object read data operation.
 
     Based on the above settings, the access layer activates the Shielded Connection between a host and the OPTIGA™. These settings reset automatically to the default protection level; i.e. OPTIGA_COMMS_DEFAULT_PROTECTION_LEVEL once after the operation is invoked. The Use Case: Update Platform Binding Secret during runtime (Pre-Shared Secret based) depicts
 a process of updating the platform binding secret periodically using the shielded connection at runtime.
+
+## Security Counter
+If you are using the shielded connection be aware that it has an impact on the security counter of the secure element.
+Each time the shielded connection is established between host MCU and the secure element te security counter is incremented. If a certain threshold is reached the MCU has to backoff and wait. (times can be found the the Solution Reference Manual). After each power up of the device the shielded connection will be newly set up which affects the security counter. 
