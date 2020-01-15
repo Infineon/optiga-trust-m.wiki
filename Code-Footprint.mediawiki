@@ -45,3 +45,23 @@ For all measurements optimization level "-Os" has been selected. The setup witho
 <sup>2</sup> Values include all features and mbed TLS as the third-party crypto provider
 
 <sup>3</sup> Mandatory modules, all others are optional.
+
+== How to optimize ==
+
+The Software Framework offers a way to optimize the final code footprint depending on the use case. Below are the security chip features which you might want to control (the features of the chip itself aren't blocked, instead the code is compiled excluding/including selected options).
+
+=== Shielded Communication ===
+
+The [https://github.com/Infineon/optiga-trust-m/blob/v1.30.885/optiga/include/optiga/optiga_lib_config.h#L108 OPTIGA_COMMS_SHIELDED_CONNECTION] macro enables or disables the shielded communication. Don't forget to excluded the pal_crypt provider; e.g. [https://github.com/Infineon/optiga-trust-m/blob/v1.30.885/pal/pal_crypt_mbedtls.c pal_crypt_mbedtls.c], from your build together with the crypto library; e.g.[https://github.com/Infineon/optiga-trust-m/tree/v1.30.885/externals/mbedtls mbedtls], if it's not used in your project.
+
+=== RSA Functions ===
+
+Note: some of this functions can be used only in conjunction with shielded connection (RSA encrypt/Decrypt)
+
+* [https://github.com/Infineon/optiga-trust-m/blob/v1.30.885/optiga/include/optiga/optiga_lib_config.h#L64 OPTIGA_CRYPT_RSA_GENERATE_KEYPAIR_ENABLED ] OPTIGA CRYPT RSA generate keypair feature enable/disable macro
+* [https://github.com/Infineon/optiga-trust-m/blob/v1.30.885/optiga/include/optiga/optiga_lib_config.h#L66 OPTIGA_CRYPT_RSA_SIGN_ENABLED] OPTIGA CRYPT RSA sign feature enable/disable macro
+* [https://github.com/Infineon/optiga-trust-m/blob/v1.30.885/optiga/include/optiga/optiga_lib_config.h#L68 OPTIGA_CRYPT_RSA_VERIFY_ENABLED] OPTIGA CRYPT RSA verify sign feature enable/disable macro
+* [https://github.com/Infineon/optiga-trust-m/blob/v1.30.885/optiga/include/optiga/optiga_lib_config.h#L70 OPTIGA_CRYPT_RSA_ENCRYPT_ENABLED] OPTIGA CRYPT RSA Encrypt feature enable/disable macro 
+* [https://github.com/Infineon/optiga-trust-m/blob/v1.30.885/optiga/include/optiga/optiga_lib_config.h#L72 OPTIGA_CRYPT_RSA_DECRYPT_ENABLED] OPTIGA CRYPT RSA Decrypt feature enable/disable macro
+* [https://github.com/Infineon/optiga-trust-m/blob/v1.30.885/optiga/include/optiga/optiga_lib_config.h#L74 OPTIGA_CRYPT_RSA_PRE_MASTER_SECRET_ENABLED] OPTIGA CRYPT RSA pre-master feature enable/disable macro
+
