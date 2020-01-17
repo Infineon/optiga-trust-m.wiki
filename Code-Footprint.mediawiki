@@ -1,3 +1,5 @@
+== Setup ==
+
 Final code footprint depends on many factors, such as target compiler, compilation flags; e.g. with or without code optimization, used applications, third-party crypto library to support the shielded communication, usage of the shielded communication itself, or I<sup>2</sup>C frame buffer size. 
 
 For the table below we used DAVE™ build-in compiler (ARM GCC) for the  [https://www.infineon.com/cms/en/product/promopages/connectivitykit/ XMC4800 IoT Connectivity Kit]. All numbers are aprox.
@@ -11,6 +13,9 @@ The following generated map files were used for calculations:
 
 The following tool has been used to analyse map files: [http://www.sikorskiy.net/prj/amap/ AMAP]
 For all measurements optimization level "-Os" has been selected. The setup without optimization might take up to 100% of the showed here code footprint
+
+== Results ==
+
 <br /><br />
 {| class="wikitable"
 !|colspan="1"| A generic module
