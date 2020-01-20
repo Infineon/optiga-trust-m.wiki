@@ -90,6 +90,20 @@ I<sup>2</sup>C Fast Mode (400KHz)
     <td class="tg-0pky">~4.5 Kbyte/s</td>
     <td class="tg-0pky">In blocks of 500 bytes</td>
   </tr>
+  <tr>
+    <td class="tg-c3ow">Write Data</td>
+    <td class="tg-0pky">N/A</td>
+    <td class="tg-0pky">18</td>
+    <td class="tg-0pky">-</td>
+    <td class="tg-0pky">100 bytes</td>
+  </tr>
+  <tr>
+    <td class="tg-c3ow">Read Data</td>
+    <td class="tg-0pky">N/A</td>
+    <td class="tg-0pky">9</td>
+    <td class="tg-0pky">-</td>
+    <td class="tg-0pky">100 bytes</td>
+  </tr>
 </table>
 
 <sup>1</sup> Minimum Execution of the entire sequence in milli seconds, except the External World timings
