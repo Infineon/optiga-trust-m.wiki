@@ -1,11 +1,11 @@
 ## Table of content
 
-* [ECC Public Key](#ECC_Public_Key)
-* [RSA Public Key](#RSA_Public_Key)
-* [ECC Private Key](#ECC_Private_Key)
-* [RSA Private Key](#RSA_Private_Key)
-* [ECDSA Signature](#ECDSA_Signature)
-* [RSA Signature](#RSA_Signature)
+* [ECC Public Key](#ECC-Public-Key)
+* [RSA Public Key](#RSA-Public-Key)
+* [ECC Private Key](#ECC-Private-Key)
+* [RSA Private Key](#RSA-Private-Key)
+* [ECDSA Signature](#ECDSA-Signature)
+* [RSA Signature](#RSA-Signature)
 
 ## ECC Public Key
 
