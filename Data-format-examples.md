@@ -13,7 +13,7 @@ The examples for the format of ECC Public Key (referred by Generate Key Pair, Ve
 
 * Example for ECC NIST P-256 Public Key [Values are in hex]
 
-```c
+```
     // Bit String tag
     03
         // Length of Bit string tag
@@ -33,7 +33,7 @@ The examples for the format of ECC Public Key (referred by Generate Key Pair, Ve
 
 * Example for ECC NIST P-384 Public Key [Values are in hex]
 
-```c
+```
     // Bit String tag
     03
         // Length of Bit string tag
@@ -59,7 +59,7 @@ The examples for the format of RSA Public Key (referred by Generate Key Pair, Ve
 
 * Example for RSA 1024 Exponential Public Key (modulus and public exponent) [Values are in hex]
 
-```c
+```
 // Bit string tag
 03
     // Bit String tag Length
@@ -102,7 +102,7 @@ The examples for format of ECC Private Key exported as part of Generate Key Pair
 
 * Example for ECC NIST P-256 Private Key [Values are in hex]
 
-```c
+```
     // DER OCTET String Tag (Private Key)
     04
         // Length of Tag
@@ -114,7 +114,7 @@ The examples for format of ECC Private Key exported as part of Generate Key Pair
 
 * Example for ECC NIST P-384 Private Key [Values are in hex]
 
-```c
+```
     // DER OCTET String Tag (Private Key)
     04
         // Length of Tag
@@ -135,7 +135,7 @@ For RSA 2048, the length of the Private exponent is 256 bytes.
 
 * Example for RSA 1024 exponential - Private Key (Private Exponent) [Values are in hex]
 
-```c
+```
     // DER OCTET String Tag (Private Exponent)
     04
         // Length of Tag
@@ -153,7 +153,7 @@ For RSA 2048, the length of the Private exponent is 256 bytes.
 
 * Example for RSA 2048 exponential - Private key (Private Exponent) [Values are in hex]
 
-```c
+```
     // DER OCTET String Tag (Private Exponent)
     04
         // Length of Tag
@@ -183,7 +183,7 @@ The examples for format of ECDSA Signature (referred by Signature generation and
 
 * Example for signature in case of ECC NIST P-256 key [Values are in hex]
 
-```c
+```
     // Integer tag for R component
     02
         // Length
@@ -203,7 +203,7 @@ The examples for format of ECDSA Signature (referred by Signature generation and
 
 * Example for signature in case of ECC NIST P-384 key [Values are in hex]
 
-```c
+```
     //Integer tag for R component
     02
         // Length
@@ -240,7 +240,7 @@ For RSA 2048, the length of the signature is 256 bytes.
 
 Example for RSA signature in case of RSA 1024-Exp key [Values are in hex]
 
-```c
+```
 5B DE 46 E4 35 48 F4 81 45 7C 72 31 54 55 E8 9F
 1D D0 5D 9D EC 40 E6 6B 89 F3 BC 52 68 B1 D8 70
 35 05 FC 98 F6 36 99 24 53 F0 17 B8 9B D4 A0 5F
