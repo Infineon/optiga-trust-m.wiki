@@ -589,7 +589,7 @@
 	    * Difference in shared secret length and optional data length is less than 8 bytes
 	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
 	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](../blob/master/documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
-* **Example:** Refer to the [example_optiga_crypt_encrypt_session.c](../blob/master/examples/optiga/example_optiga_crypt_encrypt_session.c)
+* **Example:** Refer to the [example_optiga_crypt_rsa_encrypt_session.c](../blob/master/examples/optiga/example_optiga_crypt_rsa_encrypt_session.c)
 * **Note:** 
     * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
     * Error codes from lower layers will be returned as it is.
@@ -643,7 +643,7 @@
 	    * Difference in shared secret length and optional data length is less than 8 bytes
 	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
 	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](../blob/master/documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
-* **Example:** Refer to the [example_optiga_crypt_encrypt_message.c](../blob/master/examples/optiga/example_optiga_crypt_encrypt_message.c)
+* **Example:** Refer to the [example_optiga_crypt_rsa_encrypt_message.c](../blob/master/examples/optiga/example_optiga_crypt_rsa_encrypt_message.c)
 * **Note:** 
     * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
     * Error codes from lower layers will be returned as it is.
@@ -692,7 +692,7 @@
 	    * Difference in shared secret length and optional data length is less than 8 bytes
 	* `OPTIGA_CRYPT_ERROR_INSTANCE_IN_USE` The previous operation with the same instance is not complete.
 	* `OPTIGA_DEVICE_ERROR` Command execution failure in OPTIGA and the LSB indicates the error code. Refer to the the [Solution Reference Manual](../blob/master/documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)
-* **Example:** Refer to the [example_optiga_crypt_encrypt_session.c](../blob/master/examples/optiga/example_optiga_crypt_encrypt_session.c)
+* **Example:** Refer to the [example_optiga_crypt_rsa_encrypt_session.c](../blob/master/examples/optiga/example_optiga_crypt_rsa_encrypt_session.c)
 * **Note:** 
     * For **protected I2C communication**, Refer to [OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL](#OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL)
     * Error codes from lower layers will be returned as it is.
