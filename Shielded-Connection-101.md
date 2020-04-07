@@ -7,7 +7,7 @@ The OPTIGA™ Shielded Connection enables a protected (Integrity and Confidentia
 This section provides information regarding the set up and usage of Shielded Connection in the target device application.
 The OPTIGA™ supports the Shielded Connection using a pre-shared secret (Platform Binding Secret) between the OPTIGA™ and a corresponding host platform.  [Infineon I<sup>2</sup>C protocol specification v2.02](https://github.com/Infineon/optiga-trust-m/blob/master/documents/Infineon_I2C_Protocol_v2.02.pdf) explains internal details of establishing the shielded connection; e.g., negotiation and crypto algorithms used for the protection in the section Presentation Layer.
 
-## Setup
+## Pairing
 
 Preconditions to establish the Shielded Connection is to pair the OPTIGA™ with a host. The pre-shared secret is established during first boot/initialization sequence. The Use Case: Pair OPTIGA™ with Host (Pre-Shared Secret based) depicts the pairing process. The `pal_os_datastore` is an abstraction layer for writing and reading a platform binding secret to/from the host platform. This has to be adapted to the particular host platform needs. During the Shielded Connection establishment, the optiga_comms_ifx_i2c module invokes `pal_os_datastore_read` function.
 Below you can find an example:
