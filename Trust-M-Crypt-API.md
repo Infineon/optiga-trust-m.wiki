@@ -821,7 +821,7 @@
 	    * To re-establish secure channel, bitwise-OR protection_level with `OPTIGA_COMMS_RE_ESTABLISH` 
 
 * **Returns:** None
-* **Example:** Refer to the [example_optiga_util_write_data.c](../blob/master/examples/optiga/example_optiga_util_write_data.c)
+* **Example:** Refer to the [example_optiga_util_read_data.c](../blob/master/examples/optiga/example_optiga_util_read_data.c)
 * **Note:** None
 
 [Top](#top)
@@ -846,7 +846,7 @@
 	* `version`:      Required protocol version
 	    * `OPTIGA_COMMS_PROTOCOL_VERSION_PRE_SHARED_SECRET` : Pre-shared Secret based protocol version
 * **Returns:** None
-* **Example:** Refer to the [example_optiga_crypt_rsa_encrypt_session.c](../blob/master/examples/optiga/example_optiga_crypt_rsa_encrypt_session.c)
+* **Example:** Refer to the [example_optiga_util_read_data.c](../blob/master/examples/optiga/example_optiga_util_read_data.c)
 * **Note:** None
 
 [Top](#top)
