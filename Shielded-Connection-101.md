@@ -304,30 +304,31 @@ The use case sequence diagram is depicted below:
 In the OPTIGA™ Host Library, the Shielded Connection feature can be enabled/disabled using the macro 
  `OPTIGA_COMMS_SHIELDED_CONNECTION` in optiga_lib_config.h) with the required default protection level 
  `OPTIGA_COMMS_DEFAULT_PROTECTION_LEVEL` in `optiga_lib_config.h`).
+
 For the protected communication (Shielded Connection) between a host and the OPTIGA™, an instance of optiga_util or optiga_crypt needs to be updated with the required protection level before invoking the operations provided by optiga_util or optiga_crypt using OPTIGA_UTIL_SET_COMMS_PROTECTION_LEVEL and OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL respectively.
-For example, to enable a full: i.e. command and response, protection for deriving the decryption keys in FW update use case using the pre-shared secret from OPTIGA™ Invoke OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL(me_crypt, OPTIGA_COMMS_FULL_PROTECTION)
+
+--------- 
+For example, to enable a full: i.e. command and response, protection for deriving the decryption keys in FW update use case using the pre-shared secret from OPTIGA™ 
 * Invoke 
-    ```c
-    optiga_crypt_tls_prf_sha256 (me_crypt, shard_secret_oid, …)
-    ```
-    In case of re-establishing the Shielded Connection periodically, the protection_level `|OPTIGA_COMMS_RE_ESTABLISH` can be set to the instance using above specified. The access layer will take care of rescheduling the shielded connection internally. For example, to enable re-establishing the shielded connection with response protection for the
+  ```c
+    OPTIGA_CRYPT_SET_COMMS_PROTECTION_LEVEL(me_crypt, OPTIGA_COMMS_FULL_PROTECTION)
+    optiga_crypt_tls_prf_sha256 (me_crypt, shard_secret_oid, …);
+  ```
+See [optiga_crypt_tls_prf_sha256](https://github.com/Infineon/optiga-trust-m/wiki/Trust-M-Crypt-API#optiga_crypt_tls_prf_sha256)
+
+---------    
+In case of re-establishing the Shielded Connection periodically, the protection_level `|OPTIGA_COMMS_RE_ESTABLISH` can be set to the instance using above specified. The access layer will take care of rescheduling the shielded connection internally.
+
+For example, to enable re-establishing the shielded connection with response protection for the
 data object read data operation. 
+    
+  ```c
+    OPTIGA_UTIL_SET_COMMS_PROTECTION_LEVEL(me_util, OPTIGA_COMMS_RESPONSE_PROTECTION|OPTIGA_COMMS_RE_ESTABLISH)`
+    optiga_util_read_data (me_util, oid, …);
+  ```
+See [optiga_util_read_data](https://github.com/Infineon/optiga-trust-m/wiki/Trust-M1-Util-API#optiga_util_read_data)
 
-    See [optiga_crypt_tls_prf_sha256](https://github.com/Infineon/optiga-trust-m/wiki/Trust-M-Crypt-API#optiga_crypt_tls_prf_sha256)
-* Invoke 
-    ```c
-    OPTIGA_UTIL_SET_COMMS_PROTECTION_LEVEL(me_util, OPTIGA_COMMS_RESPONSE_PROTECTION|OPTIGA_COMMS_RE_ESTABLISH)
-    ```
-
-    See [OPTIGA_UTIL_SET_COMMS_PROTECTION_LEVEL](https://github.com/Infineon/optiga-trust-m/wiki/Trust-M1-Util-API#optiga_util_set_comms_protection_level)
-* Invoke
-    ```c
-    optiga_util_read_data (me_util, oid, …)
-    ```
-
-    See [optiga_util_read_data](https://github.com/Infineon/optiga-trust-m/wiki/Trust-M1-Util-API#optiga_util_read_data)
-
-    Based on the above settings, the access layer activates the Shielded Connection between a host and the OPTIGA™. These settings reset automatically to the default protection level; i.e. OPTIGA_COMMS_DEFAULT_PROTECTION_LEVEL once after the operation is invoked. The Use Case: Update Platform Binding Secret during runtime (Pre-Shared Secret based) depicts
+Based on the above settings, the access layer activates the Shielded Connection between a host and the OPTIGA™. These settings reset automatically to the default protection level; i.e. OPTIGA_COMMS_DEFAULT_PROTECTION_LEVEL once after the operation is invoked. The Use Case: Update Platform Binding Secret during runtime (Pre-Shared Secret based) depicts
 a process of updating the platform binding secret periodically using the shielded connection at runtime.
 
 ## Security Counter
