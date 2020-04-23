@@ -313,7 +313,7 @@ For example, to enable a full: i.e. command and response, protection for derivin
     In case of re-establishing the Shielded Connection periodically, the protection_level `|OPTIGA_COMMS_RE_ESTABLISH` can be set to the instance using above specified. The access layer will take care of rescheduling the shielded connection internally. For example, to enable re-establishing the shielded connection with response protection for the
 data object read data operation. 
 
-    See [optiga_crypt_tls_prf_sha256](https://github.com/Infineon/optiga-trust-m/wiki/Trust-M1-Crypt-API#optiga_crypt_tls_prf_sha256)
+    See [optiga_crypt_tls_prf_sha256](https://github.com/Infineon/optiga-trust-m/wiki/Trust-M-Crypt-API#optiga_crypt_tls_prf_sha256)
 * Invoke 
     ```c
     OPTIGA_UTIL_SET_COMMS_PROTECTION_LEVEL(me_util, OPTIGA_COMMS_RESPONSE_PROTECTION|OPTIGA_COMMS_RE_ESTABLISH)
