@@ -334,3 +334,20 @@ a process of updating the platform binding secret periodically using the shielde
 ## Security Counter
 If you are using the  OPTIGA™ Shielded Connection be aware that it has an impact on the security counter of the secure element.
 Each time the shielded connection is established between host MCU and the secure element the security counter is incremented. If a certain threshold is reached the MCU has to backoff and wait. (times can be found in the Solution Reference Manual). After each power up of the device the shielded connection will be newly set up which affects the security counter. 
+
+## Security Guidance
+
+The security level of the Shielded connection is as high as typical microcontroller/Host side hardware
+security level.
+* The recommended length of Platform binding shared secret is minimum 32 bytes.
+* Updating the Platform Binding shared secret during the run time using the shielded connection is
+recommended.
+  - enable the monotonic counter and reduce the max number of usages to XYZ using monotonic
+counter and update the secret on chip periodically.
+  - To enforce this, the write access conditions for the Platform binding data object must be set
+accordingly.
+* Secure binding (using the Platform binding shared secret) and usage restriction using the Monotonic
+counters enables additional usage restriction for the critical asset (e.g. RSA keys and shared secrets) if
+assets are not intended to use extremely.
+* It is recommended to use the shielded connection for EncryptAsym (which uses a session context)
+command based operations which enforces the usage of session context.
