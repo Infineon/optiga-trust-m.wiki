@@ -236,8 +236,8 @@
 		* `OPTIGA_KEY_USAGE_KEY_AGREEMENT`
 		* `OPTIGA_KEY_USAGE_ENCRYPTION`
 	* `export_private_key`:   
-		* `TRUE (1)` Exports both private key and public key to the host
-		* `FALSE (0)` Exports only public key to the host. The input key_usage is ignored.
+		* `TRUE (1)` Exports both private key and public key to the host. The input key_usage is ignored.
+		* `FALSE (0)` Exports only public key to the host. 
 	* `private_key`:           Buffer to store private key or private key OID of OPTIGA, must not be NULL.  If export_private_key is TRUE, assign pointer to a buffer to store private key. The size of the buffer must be sufficient enough to accommodate the key type and additional DER encoding formats. Private Key can either be a non-volatile Device Private Key OR a Session Context for volatile Device Private Key, in which case the generated Key has to be stored in the respective Session Context and can later be addressed, i.e. Private Key OIDs: 0xE0F0 (usually ocupied by a preinstalled private key), 0xE0F1, 0xE0F2, 0xE0F3; Session Context OIDs: 0xE100, 0xE101, 0xE102, 0xE103  
 	* `public_key`:            Buffer to store public key, must not be NULL.
 	* `public_key_length`:     Pointer ot the public key length, initially set as size of `public_key` buffer, later updated as actual length of `public_key`.
@@ -452,8 +452,8 @@
 	    * Values from #optiga_key_usage can be logically ORed and passed.
 	    * It is ignored if export_private_key is TRUE (1) or non-zero.
 	* `export_private_key`:  
-	    * `TRUE (1)` or a non-zero value - Exports private key to the host. 
-	    * `FALSE (0)` - Exports only public key to the host and writes private key to OPTIGA. The input key_usage is ignored.
+	    * `TRUE (1)` or a non-zero value - Exports private key to the host. The input key_usage is ignored.
+	    * `FALSE (0)` - Exports only public key to the host and writes private key to OPTIGA. 
 	* `private_key`: Buffer to store private key or private key OID of OPTIGA, must not be NULL.
 	    *  If export_private_key is TRUE, assign a pointer to a buffer to store the generated private key.
 	    *  The size of the buffer must be sufficient enough to accommodate the key type and additional DER encoding formats.
