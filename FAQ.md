@@ -14,7 +14,7 @@ As this key is used for all access attempts to the Trust M element, it means the
 
 There are generally many ways on how to do this depending on your security requirements. 
 If an invasive attack is considered, a special countermeasures should be applied; e.g. an external FLASH memory.
-For more detailed recomendations based on your system description can be requested from the DSSTechnicalSupport@infineon.com
+For more detailed recomendations based on your system description can be requested from your local technical contact.
 
 ## Can this the symmetric key for the Shielded Connection been updated later on?
 
