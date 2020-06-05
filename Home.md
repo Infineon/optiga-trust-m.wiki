@@ -21,6 +21,5 @@ In the same document you can find explanation of all Object IDs (OIDs) available
 4. Platform Abstraction Layer (PAL) overview and Porting Guide are presented in the [Wiki](https://github.com/Infineon/optiga-trust-m/wiki/Porting-Guide)
 
 ### Supported Host MCUs (PALs)
-You might find a list of supported Platforms [here](https://github.com/Infineon/optiga-trust-m/tree/master/pal). These are:
-* Infineon XMC microcontrollers
+You might find a list of supported Platforms [here](https://github.com/Infineon/optiga-trust-m/tree/master/pal).
 
