@@ -29,8 +29,8 @@ _**Note: The error code will be returned in the following form:
 |Insufficient/Unsupported Cipher Suite| 0x23 |Cipher suite mismatch between client and server.|
 |Unsupported extension/identifier |0x24| <ul><li>An unsupported extension found in the message</li><li>Unsupported keyusage/Algorithm extension/identifier for the usage of Private key</li></ul>
 |Invalid Trust Anchor| 0x26| The Trust Anchor is either not loaded or the loaded Trust Anchor is invalid e.g. not well formed X.509 certificate, public key missing, ...).|
-|Trust Anchor Expired| 0x27 |The Trust Anchor loaded at OPTIGA™ Trust X is expired.|
-|Unsupported Trust Anchor| 0x28| The cryptographic algorithms specified in Trust Anchor loaded are not supported by OPTIGA™ Trust X.|
+|Trust Anchor Expired| 0x27 |The Trust Anchor loaded at OPTIGA™ Trust is expired.|
+|Unsupported Trust Anchor| 0x28| The cryptographic algorithms specified in Trust Anchor loaded are not supported by OPTIGA™ Trust.|
 |Invalid certificate format| 0x29 |Invalid certificate(s) in certificate message with the following reasons.| <ul><li> Invalid format</li> <li>Invalid chain of certificates</li> <li>Signature verification failure</li></ul>
 |Unsupported certificate algorithm |0x2A| At least one cryptographic algorithm specified in the certificate is not supported (e.g. hash or sign algorithms).|
 |Certificate expired| 0x2B| The certificate or at least one certificate in a certificate chain received is expired.|
