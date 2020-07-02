@@ -133,3 +133,19 @@ The Management Server intends to update a data object (e.g. a Trust Anchor) with
 * The target data object is updated.  
 
 ![](https://github.com/Infineon/Assets/blob/master/Pictures/optiga_trust_m_usecase_protected_update.jpg)
+
+# Manifest and Fragements
+
+This section provides the definition and some useful information of update data sets for data objects which are used to update those in a integrity protected way.
+The figure below shows the high level structure of the update data set for data objects. It consists of a manifest and the connected binary data. The coding of the structure is according to [CBOR] as specified in Chapter Protected Update: Manifest and Signature structures which provides more detailed information regarding the format of manifest consumed.
+The Manifest is a top level construct that ties all other structures together and is signed by an authorized entity whose identity is represented by a trust anchor installed at the OPTIGA™. The trust anchor is addressed by its unique ID (OID), which is contained in the metadata of the manifest. Manifest consists of the metadata in plain text, the payload binding and the signature over metadata and payload binding.
+The Metadata provide information enabling interpretation and manage the update data set by the OPTIGA™. It contains
+* Version number
+* Unique identifier (OID) of the trust anchor to be used for verifying the metadata signature.
+* Unique identifier (OID) of the object to be updated
+* Cipher suite specifying all cryptographic algorithms (signature, hash, ...) used during executing the update.
+* Offset within the target object and length of the object data.
+
+The Integrity Protection of the object data is based on the hash value of the first block of object data which is protected by the successful verification of the signature over the metadata and fragment binding hash value. Each block of object data, except the last block , carries the fragment binding hash value of the next block of object data.
+
+![](https://github.com/Infineon/Assets/raw/master/Pictures/optiga_trust_m_manifest_fragements.png)
