@@ -1,3 +1,12 @@
+## Content
+
+* [Description](#Description)
+* [Use case: Integrity Protected Update of Data Object ](#Use-case-Integrity-Protected-Update-of-Data-Object)
+* [Manifest and Fragements](#Manifest-and-Fragements)
+* [Manifest and Signature structures](#Manifest-and-Signature-structures)
+  * [Manifest structures](#Manifest-structures)
+  * [Signature structures](#Signature-structures)
+
 ## Description
 
 This feature allows to make an integrity protected update of any Data Object (not Key Objects) on the OPTIGA™ Trust M rev. 1 except listed below:
@@ -134,7 +143,7 @@ The Management Server intends to update a data object (e.g. a Trust Anchor) with
 
 ![](https://github.com/Infineon/Assets/blob/master/Pictures/optiga_trust_m_usecase_protected_update.jpg)
 
-# Manifest and Fragements
+## Manifest and Fragements
 
 This section provides the definition and some useful information of update data sets for data objects which are used to update those in a integrity protected way.
 The figure below shows the high level structure of the update data set for data objects. It consists of a manifest and the connected binary data. The coding of the structure is according to CBOR as specified below. It provides more detailed information regarding the format of manifest consumed.
@@ -150,10 +159,10 @@ The Integrity Protection of the object data is based on the hash value of the fi
 
 ![](https://github.com/Infineon/Assets/raw/master/Pictures/optiga_trust_m_manifest_fragements.png)
 
-# Manifest and Signature structures
+## Manifest and Signature structures
 This section provides the CDDL coding considered for manifest and signature structures for the protected update feature.
 
-## Manifest structures
+### Manifest structures
 
 ```unformatted
 ; OPTIGA(TM) Trust (Family Trust X, Trust M...) Manifest (v1)
@@ -294,7 +303,7 @@ ProcessingStep_integrity = [                   ;[SUIT_DRAFTv2]; = Custom Process
 
 ```
 
-## Signature structures
+### Signature structures
 
 ```unformatted
 ; OPTIGA(TM) Trust (Family Trust X, Trust M...) Signature structure
