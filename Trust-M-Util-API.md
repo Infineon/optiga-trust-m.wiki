@@ -178,6 +178,7 @@
     * Error codes from lower layers will be returned as it is.
     * The maximum value of the **length** parameter must be the size of buffer **buffer**. In case the value is greater than buffer size, memory corruption can occur.
     * If any errors occur while retrieving the data, **length** parameter is set to 0.
+    * Keep in mind, that the actual DER encoded certificate starts from the 9th byte (offest = 9). While the certificate is prepended with identiy and length tags (see Solution Reference Manual)
 
 [Top](#top)
 
