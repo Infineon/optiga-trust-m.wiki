@@ -1,4 +1,4 @@
-## Hostcode strucuture
+## Hostcode structure
 ### Repository overview
 The four folders in this repository are: 
 1) **certifcates** - X.509 CA certificates used either to verify an End Device Certificate (stored inside OPTIGA™ Trust M, see Keys and Certificates document or used as an Trust Anchor CA stored by default inside a dedicated Trust Anchor certificate slot inside OPTIGA™ Trust M.
