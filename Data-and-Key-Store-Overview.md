@@ -7,7 +7,7 @@ cycling (color coding) per object. In case those recommendations are meet and fo
 <img src="https://github.com/Infineon/Assets/blob/master/Pictures/optiga_trust_m_datastore_overview_v3.jpg">
 </details>
 
-![](https://github.com/Infineon/Assets/blob/master/Pictures/optiga_trust_m_datastore_overview_v04.jpg)
+![](https://github.com/Infineon/Assets/blob/master/Pictures/trustm_keystore_dataobjects_v04.png)
 
 
 
