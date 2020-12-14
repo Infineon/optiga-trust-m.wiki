@@ -3,7 +3,13 @@ This article is an excerpt of the [Solution Reference Manual](https://github.com
 The figure below provides an overview of all data and key objects hosted by the OPTIGA™ and the recommended maximum
 cycling (color coding) per object. In case those recommendations are meet and for higher cycled data objects the homogeneous distributed of applied programming cycles across lifetime are respected, the data integrity over lifetime could be considered being safe.
 
-![](https://github.com/Infineon/Assets/blob/master/Pictures/optiga_trust_m_datastore_overview_v3.jpg)
+<details> <summary> OPTIGA™ Trust M1 Datastore Overview </summary>
+<img src="https://github.com/Infineon/Assets/blob/master/Pictures/optiga_trust_m_datastore_overview_v3.jpg">
+</details>
+
+![](https://github.com/Infineon/Assets/blob/master/Pictures/optiga_trust_m_datastore_overview_v04.jpg)
+
+
 
 **Examples:**
 * Each monotonic counter can be updated up to a maximum of 600 000 times.
