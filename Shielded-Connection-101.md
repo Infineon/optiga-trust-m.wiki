@@ -354,3 +354,4 @@ command based operations which enforces the usage of session context.
 
 <script src="https://gist.github.com/pwiegele/9eaf8702b66f1b419153894bb962e16a.js"></script>
 {"gitdown": "gist", "id": "9eaf8702b66f1b419153894bb962e16a"}
+{% gist 9eaf8702b66f1b419153894bb962e16a%}
