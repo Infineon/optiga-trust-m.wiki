@@ -17,5 +17,5 @@ Establishing the shielded connection can be devided into 4 steps.
 * Generate random number on OPTIGA(TM) Trust M (slave)
 * MCU (master) authentication
 * OPTIGA(TM) Trust M (slave) authentication
-* Encryption/Authentication of commands/responses
+* Encryption/Authentication of commands/responses (protected record exchange)
 
