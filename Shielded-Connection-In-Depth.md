@@ -12,10 +12,18 @@ A shared symmetric secret (pairing secret) is used on both side to derive sessio
 * Response only
 
 # How it works
-Establishing the shielded connection can be devided into 4 steps.
+Establishing the Shielded Connection can be devided into 4 steps.
 
 * Generate random number on OPTIGA(TM) Trust M (slave)
+* Derive session key
 * MCU (master) authentication
 * OPTIGA(TM) Trust M (slave) authentication
-* Encryption/Authentication of commands/responses (protected record exchange)
+
+After this steps the encryption and authentication of commands/responses between the MCU and OPTIGA(TM) Trust M is enabled.
+
+# Random number and session key derivation
+# MCU (master authentication)
+# OPTIGA(TM) Trust M (slave) authentication
+
+
 
