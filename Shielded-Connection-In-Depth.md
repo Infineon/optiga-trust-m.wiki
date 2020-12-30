@@ -7,7 +7,7 @@ The official documentation of the shielded connection can be found [here](https:
 The Shielded Connection is a mechanism to protect the confidentiality and authenticity of I2C data between OPTIGA(TM) Trust M and MCU.
 A shared symmetric secret (pairing secret) is used on both side to derive session keys. The proprietary protocol is inspired by the TLS handshake protocol based on preshared secrets. Once the shielded connection is established the user can choose following operation mode:
 
-* Fully encryption (encrypt commands and responses)
+* Full encryption (encrypt commands and responses)
 * Command only
 * Response only
 
