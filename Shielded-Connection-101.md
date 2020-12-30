@@ -351,3 +351,5 @@ counters enables additional usage restriction for the critical asset (e.g. RSA k
 assets are not intended to use extremely.
 * It is recommended to use the shielded connection for EncryptAsym (which uses a session context)
 command based operations which enforces the usage of session context.
+
+[test](<script src="https://gist.github.com/pwiegele/9eaf8702b66f1b419153894bb962e16a.js"></script>)
