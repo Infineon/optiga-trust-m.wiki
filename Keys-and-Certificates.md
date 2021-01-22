@@ -1,6 +1,8 @@
 Each OPTIGA™ Trust M security chip is populated with individual X.509 certificate with a corresponding private key (RSA or ECC based).
 The certificate has a following form:
 
+**Important notice: Samples and all Security Shield2Gos which are signed by these two CAs ([M1](https://github.com/Infineon/optiga-trust-m/blob/eaf4203e88b5e8da8318e0d27c338e96c4064cd4/certificates/Infineon%20OPTIGA(TM)%20Trust%20M%20CA%20101.pem#L1-L16), [M3](https://github.com/Infineon/optiga-trust-m/blob/2901c61ef47d88c4eec01fc3ce23cd779e355224/certificates/Infineon%20OPTIGA(TM)%20Trust%20M%20CA%20300.pem#L1-L17)) should be additionaly configured before using them in real products; i.e. locking (advancing the Lifecylce State to operational) the certificate object (0xe0e0) and the private key object (0xe0f1).**
+
 _Example Certificate in DER format **without** pre-pended identity tags stored on the chip_
 ```
 30 82 01 d8 30 82 01 7e a0 03 02 01 02 02 04 32
@@ -92,6 +94,5 @@ Certificate:
          f6:02:20:3e:99:4b:1d:6f:3e:c1:3d:0a:71:56:a3:0f:90:cb:
          ad:fc:01:63:3e:43:64:81:43:3c:16:45:69:77:27:76:ad
 ```
- Both the certificate and the private key are protected and can't be overwritten. A user **can** read the certificate out of the chip.
 
 **More information about the PKI architecture can be found in the [official documentation](https://github.com/Infineon/optiga-trust-m/blob/master/documents/OPTIGA_Trust_M_V1_Keys_And_Certificates_v1.50.pdf)**
