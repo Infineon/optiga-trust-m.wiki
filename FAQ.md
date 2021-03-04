@@ -32,3 +32,5 @@ Many Objects (Data, Certificate, Key) can be updated in a way, that certain oper
    Make sure that you choose the right type of reset in [here](https://github.com/Infineon/optiga-trust-m/blob/trust_m1_m3/optiga/include/optiga/optiga_lib_config_m_v1.h#L117) (we recommend using a hardware reset in a productive system).
 
 # What do I need to consider if access to GPIO is not supported via sysfs on my platform?
+You have to implement at least 3 functions called [pal_gpio_init](https://github.com/Infineon/optiga-trust-m/blob/trust_m1_m3/pal/linux/pal_gpio.c#L140), [pal_gpio_set_high](https://github.com/Infineon/optiga-trust-m/blob/trust_m1_m3/pal/linux/pal_gpio.c#L194) and [pal_gpio_set_low](https://github.com/Infineon/optiga-trust-m/blob/trust_m1_m3/pal/linux/pal_gpio.c#L194)
+.
