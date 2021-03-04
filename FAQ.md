@@ -29,6 +29,6 @@ Many Objects (Data, Certificate, Key) can be updated in a way, that certain oper
 
 1. Make sure that you use the right [/dev/i2cx](https://github.com/Infineon/optiga-trust-m/blob/dd31823a6dde38c3db2245409d4234250a284d97/pal/linux/pal_i2c.c#L53) device that is physically connected to OPTIGA Trust M.
 2. In case you use the hardware reset pin / vdd control pin make sure you use the right [GPIO](https://github.com/Infineon/optiga-trust-m/blob/trust_m1_m3/pal/linux/target/rpi3/pal_ifx_i2c_config.c#L46) number for your platform.
-   Make sure that you choose the right type of reset in [here](https://github.com/Infineon/optiga-trust-m/blob/trust_m1_m3/optiga/include/optiga/optiga_lib_config_m_v1.h#L117)(we recommend using a hardware reset in a productive system).
+   Make sure that you choose the right type of reset in [here](https://github.com/Infineon/optiga-trust-m/blob/trust_m1_m3/optiga/include/optiga/optiga_lib_config_m_v1.h#L117) (we recommend using a hardware reset in a productive system).
 
 # What do I need to consider if access to GPIO is not supported via sysfs on my platform?
