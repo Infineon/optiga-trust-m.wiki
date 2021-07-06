@@ -319,6 +319,7 @@
         * Same instance is used for other service layer APIs (except [`optiga_util_protected_update_continue`](#optiga_util_protected_update_continue)).
     * Any subsequent call to this API with same instance is accepted, provided the previous once is asynchronously completed.
     * For protected update data set generation refer to  [/tools/protected_update_data_set](../blob/master/examples/tools/protected_update_data_set)
+    * For more examples on how to use this function find more info in [this](https://github.com/Infineon/optiga-trust-m/wiki/Protected-Update-for-Data-Objects) section of the wiki.
 
 [Top](#top)
 
