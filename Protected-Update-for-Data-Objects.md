@@ -23,16 +23,16 @@ The User is expected to provide a CBOR encoded manifest along with the transmitt
 In layman terms the update works like following:
 1. The Trust M chip has a public key CA certificate (ECC or RSA) of an Update Server stored in one of Trust Anchors
 1. The Updated Server prepares the data; e.g. WiFi credentials
-1. The Update Server prepares a **manifest** using a [protected_update_data_set](https://github.com/Infineon/optiga-trust-m/tree/master/examples/tools/protected_update_data_set) tool 
-  * This Manifest may look like following
-  <details> <summary> Sample Manifest </summary>
+1. The Update Server prepares a **manifest** using a [protected_update_data_set](https://github.com/Infineon/optiga-trust-m/tree/master/examples/tools/protected_update_data_set) tool
 
 ## Example code snippet
 [here](https://github.com/Infineon/optiga-trust-m/blob/trust_m1_m3/examples/optiga/example_optiga_util_protected_update.c)
 
 ## Sample update datasets
-[here](https://github.com/Infineon/optiga-trust-m/tree/trust_m1_m3/examples/tools/protected_update_data_set/samples)
-  
+[here](https://github.com/Infineon/optiga-trust-m/tree/trust_m1_m3/examples/tools/protected_update_data_set/samples) 
+  * This Manifest may look like following
+  <details> <summary> Sample Manifest </summary>
+ 
 ```c
 /**
  * Manifest for ECC-256
