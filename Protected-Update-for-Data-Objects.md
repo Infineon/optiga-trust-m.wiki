@@ -9,7 +9,10 @@
 
 ## Description
 
-This feature allows to make an integrity protected update of any Data Object (not Key Objects) on the OPTIGA™ Trust M rev. 1 except listed below:
+This feature allows to make an integrity protected update of any Data Object (not Key Objects) on the OPTIGA™ Trust M V1.
+OPTIGA™ Trust M V3 even allows integrity/confidentiality protected update of any Data Objects including Key objects.
+The following objects are excluded from the integrity protected update.
+
 * Life Cycle Status (Global/Application)
 * Security Status (Global/Application)
 * Coprocessor UID
