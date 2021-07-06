@@ -25,11 +25,6 @@ In layman terms the update works like following:
 1. The Updated Server prepares the data; e.g. WiFi credentials
 1. The Update Server prepares a **manifest** using a [protected_update_data_set](https://github.com/Infineon/optiga-trust-m/tree/master/examples/tools/protected_update_data_set) tool
 
-## Example code snippet
-[here](https://github.com/Infineon/optiga-trust-m/blob/trust_m1_m3/examples/optiga/example_optiga_util_protected_update.c)
-
-## Sample update datasets
-[here](https://github.com/Infineon/optiga-trust-m/tree/trust_m1_m3/examples/tools/protected_update_data_set/samples) 
   * This Manifest may look like following
   <details> <summary> Sample Manifest </summary>
  
@@ -130,6 +125,12 @@ static uint8_t manifest[] =
   ```
 
 </details>
+
+## Example code snippet
+[here](https://github.com/Infineon/optiga-trust-m/blob/trust_m1_m3/examples/optiga/example_optiga_util_protected_update.c)
+
+## Sample update datasets
+[here](https://github.com/Infineon/optiga-trust-m/tree/trust_m1_m3/examples/tools/protected_update_data_set/samples) 
 
 4. As part of the manifest creation the Update Server needs to sign the manifest with the private key of the CA certificate. The same certificate is located on the Trust M (see step 1)
 5. The Update Server sends this manifest along with data to the Host MCU (to which the Secure Element is attached)
