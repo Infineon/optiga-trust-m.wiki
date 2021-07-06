@@ -126,16 +126,16 @@ static uint8_t manifest[] =
 
 </details>
 
+4. As part of the manifest creation the Update Server needs to sign the manifest with the private key of the CA certificate. The same certificate is located on the Trust M (see step 1)
+5. The Update Server sends this manifest along with data to the Host MCU (to which the Secure Element is attached)
+6. (optional) The Host MCU parses the received data; e.g. by using this [reference code](https://github.com/Infineon/optiga-manifest-parser) written in C to extract required service information
+7. The Host MCU initiates the Protected Update. This example demonstrate which functions should be called in order to successfully complete it can be found [here](https://github.com/Infineon/optiga-trust-m/blob/master/examples/optiga/example_optiga_util_protected_update.c)
+
 ## Example code snippet
 [here](https://github.com/Infineon/optiga-trust-m/blob/trust_m1_m3/examples/optiga/example_optiga_util_protected_update.c)
 
 ## Sample update datasets
 [here](https://github.com/Infineon/optiga-trust-m/tree/trust_m1_m3/examples/tools/protected_update_data_set/samples) 
-
-4. As part of the manifest creation the Update Server needs to sign the manifest with the private key of the CA certificate. The same certificate is located on the Trust M (see step 1)
-5. The Update Server sends this manifest along with data to the Host MCU (to which the Secure Element is attached)
-6. (optional) The Host MCU parses the received data; e.g. by using this [reference code](https://github.com/Infineon/optiga-manifest-parser) written in C to extract required service information
-7. The Host MCU initiates the Protected Update. This example demonstrate which functions should be called in order to successfully complete it can be found [here](https://github.com/Infineon/optiga-trust-m/blob/master/examples/optiga/example_optiga_util_protected_update.c)
 
 ## Use case: Integrity Protected Update of Data Object 
 
