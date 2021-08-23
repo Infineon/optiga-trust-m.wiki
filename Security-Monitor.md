@@ -52,7 +52,7 @@ Starting from the OPTIGA™ Trust M3 it is possible to configure the Security Mo
 
 ### Tmax configuration
 
-This value defines how fast does the recovery to smaller `SEC` values happens (Note: smaller is better with no induced delays). The default value is set to 5 seconds. If tmax is set to 0, the security monitor gets disabled. In general, higher tmax value lowers the possible frequency of attacks.
+This value defines how fast does the recovery to smaller `SEC` values happen (Note: smaller is better with no induced delays). The default value is set to 5 seconds. If tmax is set to 0, the security monitor gets disabled. In general, higher tmax value lowers the possible frequency of attacks.
 
 ### Maximum SECcredit
 
