@@ -95,4 +95,4 @@ Certificate:
          ad:fc:01:63:3e:43:64:81:43:3c:16:45:69:77:27:76:ad
 ```
 
-**More information about the PKI architecture can be found in the [official documentation](https://github.com/Infineon/optiga-trust-m/blob/master/documents/OPTIGA_Trust_M_V1_Keys_And_Certificates_v1.50.pdf)**
+**More information about the PKI architecture can be found in the [official documentation](https://github.com/Infineon/optiga-trust-m/blob/master/documents/OPTIGA_Trust_M_Keys_And_Certificates_v3.10.pdf)**
