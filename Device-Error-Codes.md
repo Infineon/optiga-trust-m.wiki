@@ -1,4 +1,4 @@
-The possible error codes returned from the security chip are listed in Table below (for more details please refer to the [Solution Reference Manual](https://github.com/Infineon/optiga-trust-m/blob/master/documents/OPTIGA_Trust_M1_Solution_Reference_Manual_v1.00.pdf)). If multiple commands happen to produce
+The possible error codes returned from the security chip are listed in Table below (for more details please refer to the [Solution Reference Manual](https://github.com/Infineon/optiga-trust-m/blob/develop/documents/OPTIGA%E2%84%A2%20Trust%20M%20Solution%20Reference%20Manual.md)). If multiple commands happen to produce
 subsequent errors then only the highest-numbered error code is stored.
 
 _**Note: The error code will be returned in the following form: 
