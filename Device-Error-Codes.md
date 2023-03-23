@@ -24,16 +24,12 @@ _**Note: The error code will be returned in the following form:
 |Counter threshold limit exceeded| 0x0E| Counter value crossed the threshold limit and further counting is denied.|
 |Invalid Manifest| 0x0F | <ul><li> The Manifest version provided is not supported or the Payload Version in Manifest has MSB set (Invalid Flag=1).</li><li> Invalid or un-supported manifest values or formats including CBOR parsing errors. </li>|
 |Invalid/Wrong Payload Version | 0x10| The Payload Version provided in the Manifest is not greater than the version of the target object, or the last update was interrupted and the restarted/retried update has not the same version|
-|Invalid Handshake message| 0x21| Illegal parameters in (D)TLS Handshake message, either in header or data.|
-|Version mismatch| 0x22| Protocol or data structure version mismatch (e.g. X.509 Version, ...).|
-|Insufficient/Unsupported Cipher Suite| 0x23 |Cipher suite mismatch between client and server.|
-|Unsupported extension/identifier |0x24| <ul><li>An unsupported extension found in the message</li><li>Unsupported keyusage/Algorithm extension/identifier for the usage of Private key</li></ul>
-|Invalid Trust Anchor| 0x26| The Trust Anchor is either not loaded or the loaded Trust Anchor is invalid e.g. not well formed X.509 certificate, public key missing, ...).|
-|Trust Anchor Expired| 0x27 |The Trust Anchor loaded at OPTIGA™ Trust is expired.|
-|Unsupported Trust Anchor| 0x28| The cryptographic algorithms specified in Trust Anchor loaded are not supported by OPTIGA™ Trust.|
+|Invalid metadata of the key/data object | 0x11| A command is acting on metadata for key or data objects and the current metadata are invalid|
+|Unsupported extension/identifier |0x24| <ul><li>An unsupported extension found in the message</li><li>Unsupported keyusage/Algorithm extension/identifier for the usage of Private key</li></ul> |
+|Unsupported parameters |0x25| <ul><li>At least one parameter received in the handshake message is not supported</li><li>Unsupported parameter in the command APDU InData</li></ul> |
 |Invalid certificate format| 0x29 |Invalid certificate(s) in certificate message with the following reasons.| <ul><li> Invalid format</li> <li>Invalid chain of certificates</li> <li>Signature verification failure</li></ul>
 |Unsupported certificate algorithm |0x2A| At least one cryptographic algorithm specified in the certificate is not supported (e.g. hash or sign algorithms).|
-|Certificate expired| 0x2B| The certificate or at least one certificate in a certificate chain received is expired.|
 |Signature verification failure| 0x2C| Signature verification failure.|
 |Integrity validation failure| 0x2D| Message Integrity validation failure (e.g. during CCM decryption).|
 |Decryption Failure| 0x2E| Decryption Failure. |
+|Authorization failure| 0x2F| Session random comparison failure or HMAC verification failure |
