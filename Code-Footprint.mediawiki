@@ -24,7 +24,7 @@ For all measurements optimization level "-Os" has been selected. The setup witho
 !|colspan="1"| FLASH in kB
 !|colspan="1"| RAM<sup>1</sup> in kB
 |-
-| rowspan="5"|OPTIGA™ Trust M [https://github.com/Infineon/optiga-trust-m/tree/master/optiga hostcode]
+| rowspan="5"|OPTIGA™ Trust M [https://github.com/Infineon/optiga-trust-m/tree/main/src hostcode]
 | rowspan="5"| 25.2 / 11.5 <sup>2</sup>
 | <u>Core Functions</u><sup>3</sup>
 | 2.7
