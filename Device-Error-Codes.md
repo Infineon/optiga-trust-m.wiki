@@ -27,7 +27,7 @@ _**Note: The error code will be returned in the following form:
 |Invalid metadata of the key/data object | 0x11| A command is acting on metadata for key or data objects and the current metadata are invalid|
 |Unsupported extension/identifier |0x24| <ul><li>An unsupported extension found in the message</li><li>Unsupported keyusage/Algorithm extension/identifier for the usage of Private key</li></ul> |
 |Unsupported parameters |0x25| <ul><li>At least one parameter received in the handshake message is not supported</li><li>Unsupported parameter in the command APDU InData</li></ul> |
-|Invalid certificate format| 0x29 |Invalid certificate(s) in certificate message with the following reasons.| <ul><li> Invalid format</li> <li>Invalid chain of certificates</li> <li>Signature verification failure</li></ul>
+|Invalid certificate format| 0x29 |Invalid certificate(s) in certificate message with the following reasons. <ul><li> Invalid format</li> <li>Invalid chain of certificates</li> <li>Signature verification failure</li></ul>
 |Unsupported certificate algorithm |0x2A| At least one cryptographic algorithm specified in the certificate is not supported (e.g. hash or sign algorithms).|
 |Signature verification failure| 0x2C| Signature verification failure.|
 |Integrity validation failure| 0x2D| Message Integrity validation failure (e.g. during CCM decryption).|
